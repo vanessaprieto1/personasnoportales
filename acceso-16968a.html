@@ -163,12 +163,12 @@ function tick(){const now=Date.now(),s0=slot(now);
  $('zoombtn').hidden=!canJoin;if(canJoin)$('zoombtn').href=ZOOM_URL;
  if(s0.live){$('title').innerHTML='Tu clase está <em>en vivo</em>';$('eyebrow').textContent='Empezamos';$('cd').hidden=true;
   $('zoomtxt').textContent=ZOOM_URL?'Estamos en vivo. Entra ya:':'Estamos en vivo. El enlace de Zoom te llegó por correo.';
-  $('when').textContent=s0.next?'Si hoy no puedes, se repite: '+fmt.format(new Date(s0.next))+' (tu hora)':'';}
+  $('when').textContent='';}
  else if(target){$('cd').hidden=false;
   let s=Math.max(0,Math.floor((target-now)/1000));const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;
   document.querySelectorAll('#cd b').forEach((b,i)=>b.textContent=p2([d,h,m,s][i]));
-  $('title').innerHTML=(now<FIRST?'Tu clase se desbloquea':'Siguiente clase')+' <em>en</em>';
-  $('when').textContent=(now<FIRST?'Primera clase: ':'')+fmtCO.format(new Date(target))+' (hora Colombia) · en tu hora: '+fmt.format(new Date(target))+(now<FIRST?'':' · se repite todos los días a las 18:00 hora Colombia');
+  $('title').innerHTML='Tu clase empieza <em>en</em>';
+  $('when').textContent=fmtCO.format(new Date(target))+' (hora Colombia) · en tu hora: '+fmt.format(new Date(target));
   $('zoomtxt').textContent=soon?(ZOOM_URL?'Ya puedes entrar. Empezamos en unos minutos:':'Empezamos en unos minutos. El enlace de Zoom te llegó por correo.'):'El botón para entrar a la clase se activa 15 minutos antes de empezar.';}
  else{$('cd').hidden=true;$('title').innerHTML='La clase <em>terminó</em>';$('when').textContent='Las clases de esta tanda ya terminaron.';$('zoomtxt').textContent='Gracias por estar.';}
  if(REPLAY_URL&&now>=FIRST+LIVE&&$('replaybox').hidden){$('replaybox').hidden=false;$('replaybtn').href=REPLAY_URL}
