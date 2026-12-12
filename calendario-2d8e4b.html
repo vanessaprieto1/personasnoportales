@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Agrega la clase a tu calendario · Personas, no portales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBFAF7;--ink:#0B0D21;--navy:#0B1230;--soft:#5A5866;--acc:#F4591F;--btn:#FF6240;--line:#E6E1D8;--serif:Georgia,"Times New Roman",serif;--mont:Montserrat,-apple-system,"Segoe UI",Arial,sans-serif}
+[hidden]{display:none!important}*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:19px;line-height:1.6}
+.top{background:var(--navy);color:#fff;text-align:center;font-family:var(--mont);font-size:14px;letter-spacing:1.5px;text-transform:uppercase;padding:14px 10px}
+.w{max-width:620px;margin:0 auto;padding:44px 22px 60px;text-align:center}
+.eyebrow{font-family:var(--mont);font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--acc);margin-bottom:12px}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.12;margin:0 0 14px;color:var(--navy);letter-spacing:-.5px}
+.when{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin:22px 0 26px}
+.when b{display:block;font-family:var(--mont);font-size:20px;color:var(--navy)}
+.when span{font-family:var(--mont);font-size:15px;color:var(--soft)}
+.btns{display:grid;gap:14px}
+.btn{display:block;font-family:var(--mont);font-weight:700;font-size:17px;color:#fff;background:var(--btn);border-radius:10px;padding:16px 20px;text-decoration:none;box-shadow:0 5px 0 #C93F22}
+.btn.navy{background:var(--navy);box-shadow:0 5px 0 #000}
+.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--navy);box-shadow:none}
+.note{font-family:var(--mont);font-size:14px;color:var(--soft);margin-top:22px}
+.note a{color:var(--navy)}
+</style>
+</head>
+<body>
+<div class="top">Personas, no portales · Clase en vivo</div>
+<div class="w">
+  <div class="eyebrow">Un paso de 10 segundos</div>
+  <h1>Agrega la clase a tu calendario</h1>
+  <p>No lo dejes a la memoria. Así te llega el aviso al celular antes de empezar.</p>
+  <div class="when"><b id="fecha">Miércoles 16 de diciembre</b><span id="hora">18:00 hora Colombia y Perú</span></div>
+  <div class="btns" id="btns">
+    <a class="btn" id="g" href="#" target="_blank" rel="noopener">Google Calendar (Android y Gmail)</a>
+    <a class="btn navy" id="ics" href="#" download="clase-personas-no-portales.ics">iPhone, Mac u Outlook</a>
+    <a class="btn ghost" id="o" href="#" target="_blank" rel="noopener">Outlook en la web</a>
+  </div>
+  <p class="note" id="fin" hidden>Las clases de este ciclo ya terminaron.</p>
+  <p class="note">El evento ya trae el enlace de Zoom y un aviso una hora antes.<br><a href="acceso-16968a.html">Volver a mi página de acceso</a></p>
+</div>
+<script>
+const ZOOM_URL='https://us06web.zoom.us/j/83897771237?pwd=0bCb3ZG9krRFbospO93AKJJEpQQDDr.1';
+const ACCESO='https://personasnoportales.com/acceso-16968a.html';
+const FIRST=Date.UTC(2026,11,16,23,0), LAST=Date.UTC(2027,0,6,23,0), DAY=864e5, DUR=150*60e3;
+const now=Date.now();
+let start=now<=FIRST?FIRST:FIRST+Math.ceil((now-FIRST)/DAY)*DAY;
+if(now>FIRST&&now-(start-DAY)<60*60e3)start=start-DAY; // si la clase de hoy empezó hace menos de 1 h, esa
+if(start>LAST){document.getElementById('btns').hidden=true;document.getElementById('fin').hidden=false;}
+const end=start+DUR;
+const z=t=>new Date(t).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+const TITLE='Clase en vivo: Personas, no portales · Dra. Vanessa Prieto';
+const DESC='Entra a Zoom con este enlace: '+ZOOM_URL+'\n\nTu página de acceso: '+ACCESO+'\n\nTen agua, papel y tus preguntas.';
+// fecha legible en la zona del usuario y en Colombia
+const d=new Date(start);
+const f=new Intl.DateTimeFormat('es',{weekday:'long',day:'numeric',month:'long'}).format(d);
+const hLocal=new Intl.DateTimeFormat('es',{hour:'2-digit',minute:'2-digit'}).format(d);
+document.getElementById('fecha').textContent=f.charAt(0).toUpperCase()+f.slice(1);
+let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
+document.getElementById('hora').textContent=(tz==='America/Bogota'||tz==='America/Lima')?'18:00 hora Colombia y Perú':hLocal+' en tu hora · 18:00 Colombia y Perú';
+document.getElementById('g').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(TITLE)+'&dates='+z(start)+'/'+z(end)+'&details='+encodeURIComponent(DESC)+'&location='+encodeURIComponent(ZOOM_URL);
+document.getElementById('o').href='https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent&subject='+encodeURIComponent(TITLE)+'&startdt='+new Date(start).toISOString()+'&enddt='+new Date(end).toISOString()+'&body='+encodeURIComponent(DESC)+'&location='+encodeURIComponent(ZOOM_URL);
+const esc=s=>s.replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
+const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//EMMI//Personas no portales//ES','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT',
+'UID:pnp-'+start+'@personasnoportales.com','DTSTAMP:'+z(now),'DTSTART:'+z(start),'DTEND:'+z(end),
+'SUMMARY:'+esc(TITLE),'DESCRIPTION:'+esc(DESC),'LOCATION:'+esc(ZOOM_URL),'URL:'+ZOOM_URL,
+'BEGIN:VALARM','TRIGGER:-PT60M','ACTION:DISPLAY','DESCRIPTION:En una hora empieza la clase','END:VALARM',
+'BEGIN:VALARM','TRIGGER:-PT10M','ACTION:DISPLAY','DESCRIPTION:La clase empieza en 10 minutos','END:VALARM',
+'END:VEVENT','END:VCALENDAR'].join('\r\n');
+document.getElementById('ics').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);
+</script>
+</body>
+</html>

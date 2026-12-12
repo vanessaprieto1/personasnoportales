@@ -6,3 +6,4 @@ Disallow: /ebook/
 Disallow: /despegue/
 Disallow: /bienvenida-5b2f7a.html
 Disallow: /mis-ebooks-3c9e1d.html
+Disallow: /calendario-2d8e4b.html
