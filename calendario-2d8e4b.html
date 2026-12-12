@@ -32,7 +32,7 @@ h1{font-size:clamp(30px,6vw,44px);line-height:1.12;margin:0 0 14px;color:var(--n
   <div class="eyebrow">Un paso de 10 segundos</div>
   <h1>Agrega la clase a tu calendario</h1>
   <p>No lo dejes a la memoria. Así te llega el aviso al celular antes de empezar.</p>
-  <div class="when"><b id="fecha">Miércoles 16 de diciembre</b><span id="hora">18:00 hora Colombia y Perú</span></div>
+  <div class="when"><b id="fecha">Tu clase en vivo</b><span id="hora">18:00 hora Colombia y Perú</span></div>
   <div class="btns" id="btns">
     <a class="btn" id="g" href="#" target="_blank" rel="noopener">Google Calendar (Android y Gmail)</a>
     <a class="btn navy" id="ics" href="#" download="clase-personas-no-portales.ics">iPhone, Mac u Outlook</a>
@@ -57,7 +57,7 @@ const DESC='Entra a Zoom con este enlace: '+ZOOM_URL+'\n\nTu página de acceso: 
 const d=new Date(start);
 const f=new Intl.DateTimeFormat('es',{weekday:'long',day:'numeric',month:'long'}).format(d);
 const hLocal=new Intl.DateTimeFormat('es',{hour:'2-digit',minute:'2-digit'}).format(d);
-document.getElementById('fecha').textContent=f.charAt(0).toUpperCase()+f.slice(1);
+
 let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
 document.getElementById('hora').textContent=(tz==='America/Bogota'||tz==='America/Lima')?'18:00 hora Colombia y Perú':hLocal+' en tu hora · 18:00 Colombia y Perú';
 document.getElementById('g').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(TITLE)+'&dates='+z(start)+'/'+z(end)+'&details='+encodeURIComponent(DESC)+'&location='+encodeURIComponent(ZOOM_URL);

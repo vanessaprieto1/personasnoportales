@@ -39,7 +39,7 @@ section>.w{max-width:854px}h2.sm{font-size:24px;letter-spacing:0;margin:30px 0 2
 @media (max-width:700px){.topbar{font-size:13px;padding:12px 10px}.topbar .sep{display:block;height:0;overflow:hidden;margin:0}}
 .draft{background:#fff3c4;color:#4a3600;font-family:var(--sans);font-size:14px;text-align:center;padding:8px 14px}
 </style>
-<div class="topbar"><span style="font-size:8px;vertical-align:middle">●</span> <b>Tu clase se desbloquea:</b> <span data-full>—</span><span class="sep">|</span><b>En:</b> <span class="cd" data-cd>00d : 00h : 00m : 00s</span></div>
+<div class="topbar"><span style="font-size:8px;vertical-align:middle">●</span> <b>Tu clase:</b> <span data-full>18:00 hora Colombia</span><span class="sep">|</span><b>En:</b> <span class="cd" data-cd>00d : 00h : 00m : 00s</span></div>
 
 <style>
 .hero{text-align:center;padding:50px 0 30px}
@@ -299,7 +299,7 @@ section>.w{max-width:854px}h2.sm{font-size:24px;letter-spacing:0;margin:30px 0 2
 <section><div class="w">
   <h2>Esto es todo lo que recibes <em>por 27,99 €</em></h2>
   <div class="stack">
-    <div class="item"><div><h3>Una clase conmigo, de principio a fin</h3><p>2 horas conmigo, el <span data-when data-plain>—</span> a las <span data-time>—</span> (tu hora), en línea: el camino completo que sigo cada semana con los médicos que acompaño, y tus preguntas en el chat. (Lo que trabajo con ellos en el acompañamiento, sin pagar el acompañamiento.)</p></div></div>
+    <div class="item"><div><h3>Una clase conmigo, de principio a fin</h3><p>2 horas conmigo, a las 18:00 hora Colombia<span data-local></span>, en línea: el camino completo que sigo cada semana con los médicos que acompaño, y tus preguntas en el chat. (Lo que trabajo con ellos en el acompañamiento, sin pagar el acompañamiento.)</p></div></div>
     <div class="item"><div><h3>La repetición, en tu página de acceso</h3><p>La clase completa, para volver a verla cuando quieras mientras esté abierta.</p></div></div>
     <div class="item" style="border-bottom:0"><div><h3>El tablero interactivo de la clase</h3><p>No es solo un video. Es una guía en tarjetas: cada falla, cada paso y cada pregunta de la clase en su propia tarjeta, para que vuelvas a la parte que necesites mientras cambias tu búsqueda, a tu ritmo.</p></div></div>
     <div class="price">Tu inversión: <b>27,99 €</b></div>
@@ -522,7 +522,9 @@ function calc(){const s=+$('sal').value||0,m=+$('mes').value||0;$('r1').textCont
 function tick(){const t=next();if(!t){document.querySelectorAll('[data-when],[data-full]').forEach(e=>e.textContent='la próxima cohorte');return}
 let s=Math.max(0,Math.floor((t-Date.now())/1000));const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;
 const day=new Date(t),today=fmt.format(new Date()),lbl=fmt.format(day);
-document.querySelectorAll('[data-full]').forEach(e=>e.textContent=lbl+' @ '+fmtT.format(day)+' '+zone(t));
+const co=(()=>{try{const z=Intl.DateTimeFormat().resolvedOptions().timeZone;return z==='America/Bogota'||z==='America/Lima'}catch(e){return false}})();
+document.querySelectorAll('[data-full]').forEach(e=>e.textContent='18:00 hora Colombia'+(co?'':' · '+fmtT.format(day)+' en tu hora'));
+document.querySelectorAll('[data-local]').forEach(e=>e.textContent=co?'':' ('+fmtT.format(day)+' en tu hora)');
 document.querySelectorAll('[data-time]').forEach(e=>e.textContent=fmtT.format(day));
 document.querySelectorAll('[data-when]').forEach(e=>e.textContent=(lbl===today&&!e.hasAttribute('data-plain')?'hoy, ':'')+lbl);
 document.querySelectorAll('[data-cd]').forEach(e=>e.textContent=`${p2(d)}d : ${p2(h)}h : ${p2(m)}m : ${p2(s)}s`);
