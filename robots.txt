@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /acceso-16968a.html
+Disallow: /tablero-16968a.html
+Disallow: /curso-7f3a91.html
+Disallow: /ebook/
