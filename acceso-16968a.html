@@ -204,7 +204,7 @@ function tick(){const now=Date.now(),s0=slot(now);
   let s=Math.max(0,Math.floor((target-now)/1000));const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;
   document.querySelectorAll('#cd b').forEach((b,i)=>b.textContent=p2([d,h,m,s][i]));
   $('title').innerHTML='Tu clase empieza <em>en</em>';
-  {const c=fmtCO.format(new Date(target)),l=fmt.format(new Date(target));$('when').textContent=c+' hora Colombia'+(c.replace(/^0/,'')===l.replace(/^0/,'')?'':' · '+l+' en tu hora');}
+  {const c=fmtCO.format(new Date(target)),l=fmt.format(new Date(target));$('when').textContent='18:00 hora Colombia (COT)';}
   $('zoomtxt').textContent=soon?(ZOOM_URL?'Ya puedes entrar. Empezamos en unos minutos:':'Empezamos en unos minutos. El enlace de Zoom te llegó por correo.'):'El botón para entrar a la clase se activa 15 minutos antes de empezar.';}
  else{$('cd').hidden=true;$('title').innerHTML='La clase <em>terminó</em>';$('when').textContent='Las clases de esta tanda ya terminaron.';$('zoomtxt').textContent='Gracias por estar.';}
  if(REPLAY_URL&&now>=FIRST+LIVE&&$('replaybox').hidden){$('replaybox').hidden=false;$('replaybtn').href=REPLAY_URL}
