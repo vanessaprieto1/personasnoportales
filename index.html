@@ -28,6 +28,7 @@ section>.w{max-width:854px}h2.sm{font-size:24px;letter-spacing:0;margin:30px 0 2
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 @media (max-width:700px){.w{padding-left:28px!important;padding-right:28px!important}.vsl{width:calc(100% - 48px)!important;max-width:380px}.hero .sub{font-size:18px}.watch{font-size:13px;letter-spacing:.5px}}
+.ccw{display:flex;gap:8px;width:100%}.ccs{flex:0 0 auto;max-width:46%;font:inherit;font-size:15px;padding:10px 6px;border:1px solid #cfd3da;border-radius:6px;background:#fff;color:#111}.ccw input{flex:1;min-width:0}
 </style>
 </head>
 <body>
@@ -154,7 +155,7 @@ section>.w{max-width:854px}h2.sm{font-size:24px;letter-spacing:0;margin:30px 0 2
 <section><div class="w">
   <h2>Quién te va a dar la clase</h2>
   <div class="about">
-    <div class="photo" style="font-size:40px;font-weight:800;color:var(--navy)">VP</div>
+    <div class="photo" style="padding:0;border:0;background:none;overflow:hidden"><img src="img/vanessa.jpg" alt="Dra. Vanessa Prieto" width="720" height="960" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:14px;display:block"></div>
     <div>
       <p>Soy la <b>Dra. Vanessa Prieto</b>. Soy médica, me formé en Colombia y vivo y trabajo en España. He hecho este camino yo misma, sin método y equivocándome mucho, y hoy me dedico a que otros médicos lo hagan con uno.</p>
       <p>Por si no nos conocemos, lo importante:</p>
@@ -357,8 +358,44 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";font-fam
     <div class="f">
      <div><label for="rn">Nombre</label><input id="rn" name="name" autocomplete="given-name" required></div>
      <div><label for="re">Correo</label><input id="re" name="email" type="email" autocomplete="email" required></div>
-     <div><label for="rw">WhatsApp (con indicativo del país)</label><input id="rw" name="phone" type="tel" autocomplete="tel" placeholder="+57 300 000 0000" required></div>
+     <div><label for="rw">WhatsApp</label><input id="rw" name="phone" type="tel" autocomplete="tel-national" required></div>
     </div>
+    <script>/* Selector de país para WhatsApp: bandera + indicativo */
+(function(){
+var CC=[['CO','🇨🇴','Colombia','57'],['MX','🇲🇽','México','52'],['PE','🇵🇪','Perú','51'],['AR','🇦🇷','Argentina','54'],['CL','🇨🇱','Chile','56'],['EC','🇪🇨','Ecuador','593'],['VE','🇻🇪','Venezuela','58'],['BO','🇧🇴','Bolivia','591'],['PY','🇵🇾','Paraguay','595'],['UY','🇺🇾','Uruguay','598'],['GT','🇬🇹','Guatemala','502'],['HN','🇭🇳','Honduras','504'],['SV','🇸🇻','El Salvador','503'],['NI','🇳🇮','Nicaragua','505'],['CR','🇨🇷','Costa Rica','506'],['PA','🇵🇦','Panamá','507'],['DO','🇩🇴','Rep. Dominicana','1'],['CU','🇨🇺','Cuba','53'],['PR','🇵🇷','Puerto Rico','1'],['ES','🇪🇸','España','34'],['US','🇺🇸','Estados Unidos','1'],['BR','🇧🇷','Brasil','55'],['PT','🇵🇹','Portugal','351'],['IT','🇮🇹','Italia','39'],['DE','🇩🇪','Alemania','49'],['FR','🇫🇷','Francia','33'],['GB','🇬🇧','Reino Unido','44'],['CH','🇨🇭','Suiza','41'],['CA','🇨🇦','Canadá','1']];
+var TZ={'Bogota':'CO','Mexico_City':'MX','Mexico':'MX','Bahia_Banderas':'MX','Matamoros':'MX','Cancun':'MX','Monterrey':'MX','Merida':'MX','Tijuana':'MX','Chihuahua':'MX','Hermosillo':'MX','Mazatlan':'MX','Lima':'PE','Buenos_Aires':'AR','Cordoba':'AR','Mendoza':'AR','Santiago':'CL','Guayaquil':'EC','Caracas':'VE','La_Paz':'BO','Asuncion':'PY','Montevideo':'UY','Guatemala':'GT','Tegucigalpa':'HN','El_Salvador':'SV','Managua':'NI','Costa_Rica':'CR','Panama':'PA','Santo_Domingo':'DO','Havana':'CU','Puerto_Rico':'PR','Madrid':'ES','Canary':'ES','Ceuta':'ES','Sao_Paulo':'BR','Lisbon':'PT','Rome':'IT','Berlin':'DE','Paris':'FR','London':'GB','Zurich':'CH','New_York':'US','Chicago':'US','Denver':'US','Los_Angeles':'US','Toronto':'CA'};
+function guess(){try{var z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';var k=z.split('/').pop();return TZ[k]||'CO'}catch(e){return 'CO'}}
+window.ccSetup=function(id){
+ var inp=document.getElementById(id);if(!inp||inp.dataset.cc)return;inp.dataset.cc='1';
+ var wrap=document.createElement('div');wrap.className='ccw';
+ var sel=document.createElement('select');sel.id=id+'_cc';sel.className='ccs';sel.setAttribute('aria-label','País');
+ CC.forEach(function(c){var o=document.createElement('option');o.value=c[0];o.textContent=c[1]+' '+c[2]+' +'+c[3];sel.appendChild(o)});
+ sel.value=guess();
+ inp.parentNode.insertBefore(wrap,inp);wrap.appendChild(sel);wrap.appendChild(inp);
+ inp.placeholder='Número de WhatsApp';inp.setAttribute('inputmode','tel');
+ function show(){var c=CC.find(function(x){return x[0]===sel.value});sel.title='+'+c[3]}
+ sel.addEventListener('change',show);show();
+};
+window.ccValue=function(id){
+ var inp=document.getElementById(id),sel=document.getElementById(id+'_cc');var v=(inp.value||'').trim();
+ if(!sel)return v;if(v.charAt(0)==='+')return v;
+ var d=v.replace(/\D/g,'');if(!d)return '';
+ var c=CC.find(function(x){return x[0]===sel.value});
+ if(d.indexOf('00')===0)return '+'+d.slice(2);
+ if(c[3]!=='1'&&d.indexOf(c[3])===0&&d.length>c[3].length+7)return '+'+d;
+ d=d.replace(/^0+/,'');
+ return '+'+c[3]+' '+d;
+};
+window.ccFill=function(id,full){
+ var inp=document.getElementById(id),sel=document.getElementById(id+'_cc');if(!inp)return;full=(full||'').trim();
+ if(!sel||full.charAt(0)!=='+'){inp.value=full;return}
+ var d=full.replace(/\D/g,''),best=null;
+ CC.forEach(function(c){if(d.indexOf(c[3])===0&&(!best||c[3].length>best[3].length))best=c});
+ if(best&&!(best[3]==='1'&&['DO','PR','US','CA'].indexOf(sel.value)>-1)){sel.value=best[0]}
+ inp.value=best?d.slice(best[3].length):full;
+};
+})();
+ccSetup("rw");</script>
     <p id="rerr" style="color:#b3261e;font-size:14px;margin:8px 0 0;min-height:1em"></p>
     <button class="cta" type="submit" id="rbtn" style="width:100%;font-size:21px;padding:16px 20px">Continuar →</button>
     <p style="font-size:13px;color:var(--soft);text-align:center;margin:8px 0 0">Tus datos no se comparten con nadie.</p>
@@ -441,13 +478,13 @@ function closeReg(){ov.classList.remove('on');document.body.style.overflow='';if
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openReg(b)));
 ov.addEventListener('click',e=>{if(e.target===ov||e.target.hasAttribute('data-close'))closeReg()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('on'))closeReg()});
-try{const s=JSON.parse(localStorage.getItem('emmi_reg')||'{}');if(s.email){$('rn').value=s.name||'';$('re').value=s.email;$('rw').value=s.phone||''}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('emmi_reg')||'{}');if(s.email){$('rn').value=s.name||'';$('re').value=s.email;ccFill('rw',s.phone||'')}}catch(e){}
 let REG={};
 $('regf').addEventListener('submit',async e=>{e.preventDefault();
- const name=$('rn').value.trim(),email=$('re').value.trim(),phone=$('rw').value.trim();
+ const name=$('rn').value.trim(),email=$('re').value.trim(),phone=ccValue('rw');
  if(!name){$('rerr').textContent='Escribe tu nombre.';return $('rn').focus()}
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){$('rerr').textContent='Revisa tu correo: ahí te llega el acceso.';return $('re').focus()}
- if(phone.replace(/\D/g,'').length<8){$('rerr').textContent='Escribe tu WhatsApp con el indicativo del país.';return $('rw').focus()}
+ if(phone.replace(/\D/g,'').length<8){$('rerr').textContent='Escribe tu número de WhatsApp.';return $('rw').focus()}
  $('rerr').textContent='';const btn=$('rbtn');btn.disabled=true;btn.textContent='Un segundo…';
  REG={name,email,phone};try{localStorage.setItem('emmi_reg',JSON.stringify(REG))}catch(e){}
  const fd=new FormData();fd.append('fields[name]',name);fd.append('fields[email]',email);fd.append('fields[phone]',phone);fd.append('ml-submit','1');fd.append('anticsrf','true');
