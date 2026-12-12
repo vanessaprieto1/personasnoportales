@@ -137,8 +137,8 @@ const REPLAY_URL='';
 const CURSO_PAY_URL='https://buy.stripe.com/fZu7sL4vb2Gi4Af107bMQ0x';
 // MailerLite: marca a esta persona como compradora (grupo Clase PNP · Compradores).
 const ML_BUY='https://assets.mailerlite.com/jsonp/2722398/forms/206670946273068196/subscribe';
-// Primera clase: miércoles 16-dic a las 18:00 hora Colombia (23:00 UTC). Se repite cada día a la misma hora hasta el 6-ene.
-const FIRST=Date.UTC(2026,11,16,23,0), LAST=Date.UTC(2027,0,6,23,0), DAY=864e5, LIVE=150*60e3, EARLY=15*60e3;
+// Primera clase: martes 15-dic a las 18:00 hora Colombia (23:00 UTC). Se repite cada día a la misma hora hasta el 6-ene.
+const FIRST=Date.UTC(2026,11,15,23,0), LAST=Date.UTC(2027,0,6,23,0), DAY=864e5, LIVE=150*60e3, EARLY=15*60e3;
 const $=id=>document.getElementById(id),p2=n=>String(n).padStart(2,'0');
 const fmt=new Intl.DateTimeFormat('es',{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'});
 const fmtCO=new Intl.DateTimeFormat('es-CO',{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit',timeZone:'America/Bogota'});
