@@ -72,6 +72,7 @@ footer{font-family:var(--mont);font-size:12px;color:var(--soft);text-align:cente
       <a class="btn wabtn" href="https://chat.whatsapp.com/EGyJmXl5lv68RlDp9AlmzD" target="_blank" rel="noopener">Entrar al grupo de WhatsApp →</a>
     </div>
     <div class="vsl" id="video" hidden></div>
+    <div class="wa" id="replaybox" hidden><p><b>¿Te perdiste una parte?</b> Aquí está la repetición de la clase.</p><a class="btn ghost" id="replaybtn" href="#" target="_blank" rel="noopener">Ver la repetición →</a></div>
   </div>
 
   <section id="confirm" hidden>
@@ -130,7 +131,7 @@ footer{font-family:var(--mont);font-size:12px;color:var(--soft);text-align:cente
 <script>
 // ENLACE DE ZOOM de la clase diaria (webinar recurrente con Simulive). Vacío = todavía no creado.
 const ZOOM_URL='';
-// Repetición (opcional): enlace de inserción de YouTube oculto o Vimeo. Vacío = no se muestra.
+// Repetición: enlace para compartir de la grabación (Zoom, YouTube oculto o Vimeo). Vacío = no se muestra.
 const REPLAY_URL='';
 // Curso completo (upsell). Vacío = la oferta no se muestra.
 const CURSO_PAY_URL='';
@@ -163,7 +164,7 @@ function tick(){const now=Date.now(),s0=slot(now);
   $('when').textContent=(now<FIRST?'Primera clase: ':'')+fmtCO.format(new Date(target))+' (hora Colombia) · en tu hora: '+fmt.format(new Date(target))+(now<FIRST?'':' · se repite todos los días a las 18:00 hora Colombia');
   $('zoomtxt').textContent=soon?(ZOOM_URL?'Ya puedes entrar. Empezamos en unos minutos:':'Empezamos en unos minutos. El enlace de Zoom te llegó por correo.'):'El botón para entrar a la clase se activa 15 minutos antes de empezar.';}
  else{$('cd').hidden=true;$('title').innerHTML='La clase <em>terminó</em>';$('when').textContent='Las clases de esta tanda ya terminaron.';$('zoomtxt').textContent='Gracias por estar.';}
- if(REPLAY_URL&&now>=FIRST&&!s0.live&&$('video').hidden){$('video').hidden=false;$('video').innerHTML='<iframe src="'+REPLAY_URL+'" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>'}
+ if(REPLAY_URL&&now>=FIRST+LIVE&&$('replaybox').hidden){$('replaybox').hidden=false;$('replaybtn').href=REPLAY_URL}
 }
 tick();setInterval(tick,1000);
 $('y').textContent=new Date().getFullYear();
