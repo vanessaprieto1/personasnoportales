@@ -165,9 +165,14 @@ const ML_BUY='https://assets.mailerlite.com/jsonp/2722398/forms/2066709462730681
 const $=id=>document.getElementById(id);
 const q=new URLSearchParams(location.search);
 let reg={};try{reg=JSON.parse(localStorage.getItem('emmi_reg')||'{}')}catch(e){}
-if(q.get('pack')==='1'){try{localStorage.setItem('emmi_pack','1')}catch(e){}}
-let pack=false;try{pack=localStorage.getItem('emmi_pack')==='1'}catch(e){}
-if(pack){$('gotpack').hidden=false;$('packshelf').hidden=false}
+const EBK=['','checklist-entrevista-0bf591','cuando-no-te-contestan-ac5b65','primeras-2-semanas-a67e95','foto-perfil-892db1','por-que-espana-df4801'];
+const EBBUY=['','https://buy.stripe.com/7sY3cvd1H4Oq9UzbELbMQ0s','https://buy.stripe.com/3cIeVd5zfft41o39wDbMQ0t','https://buy.stripe.com/5kQcN55zf94G6In107bMQ0u','https://buy.stripe.com/4gMaEX7Hn4Oq1o338fbMQ0v','https://buy.stripe.com/9B6dR99Pv5Su1o3dMTbMQ0w'];
+const EBPR=['','9,99','8,79','7,99','7,79','6,99'];
+function ebOwned(){let s='';try{s=localStorage.getItem('emmi_eb')||'';if(localStorage.getItem('emmi_pack')==='1')s+='12345'}catch(e){}const q=new URLSearchParams(location.search);s+=(q.get('eb')||'');if(q.get('pack')==='1')s+='12345';s=[...new Set(s.replace(/[^1-5]/g,''))].sort().join('');try{localStorage.setItem('emmi_eb',s)}catch(e){}return s}
+function ebNum(a){const h=a.getAttribute('href')||'';return EBK.findIndex((k,i)=>i&&h.indexOf(k)>-1)}
+const own=ebOwned();
+if(own){$('gotpack').hidden=false;$('packshelf').hidden=false;$('gotpack').querySelector('span').textContent=own.length===5?'Tus 5 ebooks, ya desbloqueados.':(own.length===1?'Tu ebook, ya desbloqueado.':'Tus '+own.length+' ebooks, ya desbloqueados.');
+ document.querySelectorAll('#packshelf a').forEach(a=>{if(own.indexOf(String(ebNum(a)))<0)a.remove()})}
 if(reg.name)$('nm').textContent=', '+reg.name.split(' ')[0];
 function markBuyer(d){const fd=new FormData();fd.append('fields[email]',d.email);if(d.name)fd.append('fields[name]',d.name);if(d.phone)fd.append('fields[phone]',d.phone);fd.append('ml-submit','1');fd.append('anticsrf','true');
  return fetch(ML_BUY,{method:'POST',body:fd}).then(()=>{try{localStorage.setItem('emmi_buyer',d.email)}catch(e){}}).catch(()=>{})}

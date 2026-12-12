@@ -57,6 +57,7 @@ footer{font-family:var(--mont);font-size:12px;color:var(--soft);text-align:cente
 
 @media (max-width:700px){.w{padding-left:28px!important;padding-right:28px!important}.vsl{width:calc(100% - 48px)!important;max-width:380px}.hero .sub{font-size:18px}}
 .ccw{display:flex;gap:8px;width:100%}.ccs{flex:0 0 auto;max-width:46%;font:inherit;font-size:15px;padding:10px 6px;border:1px solid #cfd3da;border-radius:6px;background:#fff;color:#111}.ccw input{flex:1;min-width:0}
+.bk.lock{filter:grayscale(.6) brightness(.85);position:relative}.bk .pr{position:absolute;bottom:-22px;left:0;right:0;text-align:center;font:700 12px/1 Montserrat,Arial,sans-serif;color:#0B1230}.shelf2{padding-bottom:26px}
 </style>
 </head>
 <body>
@@ -121,9 +122,7 @@ footer{font-family:var(--mont);font-size:12px;color:var(--soft);text-align:cente
       <a class="bk c5" href="ebook/por-que-espana-df4801.html" data-book><em>Por qué España</em></a>
     </div>
     <div class="card" id="packoffer">
-      <p style="margin:0 0 6px">Qué revisar el día de tu entrevista, qué hacer cuando no te contestan, tus primeras dos semanas al llegar, tu foto profesional y por qué España. Cortos y para leer desde el celular.</p>
-      <p style="margin:0;font-family:var(--mont);font-size:15px;color:var(--soft)">Los cinco por <b style="color:var(--navy);font-size:20px">9,99 €</b> <s>41,55 €</s></p>
-      <p style="margin:16px 0 0"><a class="btn" id="packbtn" href="https://buy.stripe.com/eVqaEX0eVbcO7MreQXbMQ0z">Quiero los 5 ebooks →</a></p>
+      <p style="margin:0">Los que ves en gris todavía no son tuyos. Toca el que quieras y lo añades por su precio. Cortos y para leer desde el celular.</p>
     </div>
   </section>
 
@@ -217,9 +216,15 @@ $('y').textContent=new Date().getFullYear();
 function markBuyer(d){const fd=new FormData();fd.append('fields[email]',d.email);if(d.name)fd.append('fields[name]',d.name);if(d.phone)fd.append('fields[phone]',d.phone);fd.append('ml-submit','1');fd.append('anticsrf','true');
  return fetch(ML_BUY,{method:'POST',body:fd}).then(()=>{try{localStorage.setItem('emmi_buyer',d.email)}catch(e){}}).catch(()=>{})}
 let reg={};try{reg=JSON.parse(localStorage.getItem('emmi_reg')||'{}')}catch(e){}
-let pack=false;try{pack=localStorage.getItem('emmi_pack')==='1'}catch(e){}
-if(pack){$('packoffer').hidden=true;$('ebt').textContent='Tus 5 ebooks'}else{document.querySelector('.shelf2').classList.add('locked')}
-if(reg.email&&!pack)$('packbtn').href+='?prefilled_email='+encodeURIComponent(reg.email);
+const EBK=['','checklist-entrevista-0bf591','cuando-no-te-contestan-ac5b65','primeras-2-semanas-a67e95','foto-perfil-892db1','por-que-espana-df4801'];
+const EBBUY=['','https://buy.stripe.com/7sY3cvd1H4Oq9UzbELbMQ0s','https://buy.stripe.com/3cIeVd5zfft41o39wDbMQ0t','https://buy.stripe.com/5kQcN55zf94G6In107bMQ0u','https://buy.stripe.com/4gMaEX7Hn4Oq1o338fbMQ0v','https://buy.stripe.com/9B6dR99Pv5Su1o3dMTbMQ0w'];
+const EBPR=['','9,99','8,79','7,99','7,79','6,99'];
+function ebOwned(){let s='';try{s=localStorage.getItem('emmi_eb')||'';if(localStorage.getItem('emmi_pack')==='1')s+='12345'}catch(e){}const q=new URLSearchParams(location.search);s+=(q.get('eb')||'');if(q.get('pack')==='1')s+='12345';s=[...new Set(s.replace(/[^1-5]/g,''))].sort().join('');try{localStorage.setItem('emmi_eb',s)}catch(e){}return s}
+function ebNum(a){const h=a.getAttribute('href')||'';return EBK.findIndex((k,i)=>i&&h.indexOf(k)>-1)}
+const own=ebOwned();
+document.querySelectorAll('[data-book]').forEach(a=>{const n=ebNum(a);if(own.indexOf(String(n))<0){a.classList.add('lock');a.href=EBBUY[n]+(reg.email?'?prefilled_email='+encodeURIComponent(reg.email):'');a.insertAdjacentHTML('beforeend','<b class="pr">'+EBPR[n]+' €</b>')}});
+$('ebt').textContent=own.length===5?'Tus 5 ebooks':(own?'Tus ebooks':'Los ebooks de EMMI');
+if(own.length===5)$('packoffer').hidden=true;
 let done=null;try{done=localStorage.getItem('emmi_buyer')}catch(e){}
 const paid=new URLSearchParams(location.search).has('session_id');
 if(reg.email&&reg.name&&reg.phone){if(paid&&done!==reg.email)markBuyer(reg)}

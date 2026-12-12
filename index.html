@@ -403,16 +403,31 @@ ccSetup("rw");</script>
    <div id="p2" hidden>
     <h3 style="font-family:var(--serif);font-size:24px;margin:0 0 6px">Ya casi, <span id="pname"></span></h3>
     <p style="font-size:15px;color:var(--soft);margin:0 0 12px">Revisa tu pedido antes de pagar.</p>
-    <label class="bump2" for="bumpchk">
-     <span class="bh"><input type="checkbox" id="bumpchk"> <b>Sí, añade los 5 ebooks por solo 9,99 €</b></span>
-     <span class="shelf5" aria-hidden="true">
-      <i class="bk c1"><em>Checklist del día de tu entrevista</em></i><i class="bk c2"><em>Cuando no te contestan</em></i><i class="bk c3"><em>Tus primeras 2 semanas en España</em></i><i class="bk c4"><em>Tu foto de perfil profesional</em></i><i class="bk c5"><em>Por qué España</em></i>
-     </span>
-     <span class="bt">Para leer antes y después de la clase: qué revisar el día de tu entrevista, qué hacer cuando no te contestan, tus primeras dos semanas al llegar, tu foto profesional y por qué España. Por separado costarían 41,55 €. <b>Solo aquí, 9,99 € los cinco.</b></span>
+    <p class="bumph">Antes de pagar, añade los que quieras:</p>
+    <label class="bump3" for="eb1">
+     <span class="bh"><input type="checkbox" id="eb1" data-eb="1" data-p="9.99" data-t="Checklist del día de tu entrevista"> <b>Sí, añade «Checklist del día de tu entrevista» por 9,99 €</b></span>
+     <span class="bb"><i class="bk "><em>Checklist del día de tu entrevista</em></i><span class="bt"><b>Llega a tu entrevista sin dudas.</b> Lo que revisas la noche antes y la mañana de tu entrevista en España. Una lista corta para leer en el celular mientras vas.</span></span>
     </label>
+    <label class="bump3" for="eb2">
+     <span class="bh"><input type="checkbox" id="eb2" data-eb="2" data-p="8.79" data-t="Cuando no te contestan"> <b>Sí, añade «Cuando no te contestan» por 8,79 €</b></span>
+     <span class="bb"><i class="bk c2"><em>Cuando no te contestan</em></i><span class="bt"><b>Escribiste y nadie respondió. ¿Y ahora?</b> Cuándo volver a escribir, qué decir en el segundo mensaje y cuándo pasar a otra persona.</span></span>
+    </label>
+    <label class="bump3" for="eb3">
+     <span class="bh"><input type="checkbox" id="eb3" data-eb="3" data-p="7.99" data-t="Tus primeras 2 semanas en España"> <b>Sí, añade «Tus primeras 2 semanas en España» por 7,99 €</b></span>
+     <span class="bb"><i class="bk c3"><em>Tus primeras 2 semanas en España</em></i><span class="bt"><b>Llegas a España y todo es urgente.</b> Lo que tienes que resolver al llegar, en orden, para no perder días.</span></span>
+    </label>
+    <label class="bump3" for="eb4">
+     <span class="bh"><input type="checkbox" id="eb4" data-eb="4" data-p="7.79" data-t="Tu foto de perfil profesional"> <b>Sí, añade «Tu foto de perfil profesional» por 7,79 €</b></span>
+     <span class="bb"><i class="bk c4"><em>Tu foto de perfil profesional</em></i><span class="bt"><b>Tu foto habla antes que tú.</b> Cómo tiene que ser la foto de tu CV y de tu perfil, qué ropa usar según el tipo de centro y cómo firmar tus correos.</span></span>
+    </label>
+    <label class="bump3" for="eb5">
+     <span class="bh"><input type="checkbox" id="eb5" data-eb="5" data-p="6.99" data-t="Por qué España"> <b>Sí, añade «Por qué España» por 6,99 €</b></span>
+     <span class="bb"><i class="bk c5"><em>Por qué España</em></i><span class="bt"><b>Antes de decidir, mira el mapa completo.</b> Lo que tiene España para un médico latino: la vía PAC, las ciudades y el estilo de vida.</span></span>
+    </label>
+
     <div class="lines" style="margin-top:12px">
      <div><span>Entrada a la clase Personas, no portales</span><span>27,99 €</span></div>
-     <div id="lpack" hidden><span>Los 5 ebooks de EMMI</span><span>9,99 €</span></div>
+     <div id="lebs"></div>
     </div>
     <div class="tot"><span>Total</span><span id="tot">27,99 €</span></div>
     <button class="cta" type="button" id="pbtn" style="width:100%;font-size:21px;padding:16px 20px;margin-top:14px">Completar mi pedido →</button>
@@ -446,6 +461,7 @@ ccSetup("rw");</script>
 .bk em{font:600 7.2px/1.2 Georgia,serif;color:#F7EBDD;font-style:normal}
 .bk.c2{background:linear-gradient(155deg,#5a1f1a,#2a0e0c)}.bk.c3{background:linear-gradient(155deg,#1f3b34,#0d1d19)}.bk.c4{background:linear-gradient(155deg,#3b2c55,#1a1229)}.bk.c5{background:linear-gradient(155deg,#7a4a12,#3b230a)}
 @media (max-width:420px){.bk{width:46px;height:66px}.bk em{font-size:6.4px}}
+.bumph{font-weight:700;color:var(--navy);margin:4px 0 10px;font-size:16px}.bump3{display:block;border:2px dashed #ff6240;background:#fffaf5;border-radius:10px;padding:12px;cursor:pointer;margin-bottom:10px}.bump3.on{border-style:solid;background:#fff2e6}.bump3 .bh{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.35;color:#b3261e}.bump3 .bh b{background:#fff1a8;padding:1px 4px}.bump3 input{width:22px;height:22px;accent-color:#ff6240;flex:none;margin-top:0}.bump3 .bb{display:flex;gap:12px;margin-top:10px;align-items:flex-start}.bump3 .bt{font-size:14px;line-height:1.45;color:#333}
 </style>
 <script>
 // Link de pago de Stripe (entrada + bonos opcionales). Vacío = todavía no conectado.
@@ -470,7 +486,6 @@ let fmtZ;try{fmtZ=new Intl.DateTimeFormat('en',{timeZoneName:'shortOffset'})}cat
 const zone=t=>(fmtZ.formatToParts(new Date(t)).find(x=>x.type=='timeZoneName')||{}).value||'';
 // Registro antes de pagar: MailerLite (grupo Clase PNP · Registrados) → paso 2 con el extra → Stripe con el correo ya puesto.
 const ML_REG='https://assets.mailerlite.com/jsonp/2722398/forms/206670945384925135/subscribe';
-const PAY_PACK='https://buy.stripe.com/dRm00j2n380C1o3fV1bMQ0y'; // entrada + 5 ebooks
 const ov=$('reg');let lastBtn=null;
 function step(n){$('p1').hidden=n!==1;$('p2').hidden=n!==2;$('st1').classList.toggle('on',n===1);$('st2').classList.toggle('on',n===2)}
 function openReg(b){lastBtn=b;step(1);ov.classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>$('rn').focus(),50)}
@@ -492,10 +507,14 @@ $('regf').addEventListener('submit',async e=>{e.preventDefault();
  try{await fetch(ML_REG,{method:'POST',body:fd,signal:ctl.signal})}catch(e){}clearTimeout(to);
  btn.disabled=false;btn.textContent='Continuar →';$('pname').textContent=name.split(' ')[0];step(2);
 });
-$('bumpchk').addEventListener('change',e=>{const on=e.target.checked;$('lpack').hidden=!on;$('tot').textContent=on?'37,98 €':'27,99 €'});
+const EBL={"": "https://buy.stripe.com/4gMeVd3r70ya3wb4cjbMQ0r", "1": "https://buy.stripe.com/bJe3cv3r794GaYD9wDbMQ0A", "2": "https://buy.stripe.com/3cI00j5zf6Wy0jZ7ovbMQ0B", "3": "https://buy.stripe.com/8x23cv5zf0ya2s77ovbMQ0C", "4": "https://buy.stripe.com/3cIcN51iZdkW6IncIPbMQ0D", "5": "https://buy.stripe.com/28E28r3r7ep00jZ6krbMQ0E", "12": "https://buy.stripe.com/cNidR92n34Oq3wbbELbMQ0F", "13": "https://buy.stripe.com/28E7sL2n3a8K7Mr7ovbMQ0G", "14": "https://buy.stripe.com/5kQaEX0eVbcOc2HdMTbMQ0H", "15": "https://buy.stripe.com/3cIfZh5zfft46In24bbMQ0I", "23": "https://buy.stripe.com/3cI5kDbXD3KmaYD4cjbMQ0J", "24": "https://buy.stripe.com/fZuaEX0eVcgS4AfaAHbMQ0K", "25": "https://buy.stripe.com/4gM4gz0eV6Wy7MraAHbMQ0L", "34": "https://buy.stripe.com/00w6oHe5LcgS2s75gnbMQ0M", "35": "https://buy.stripe.com/cNi14ngdT80C8Qv5gnbMQ0N", "45": "https://buy.stripe.com/00w7sLbXDft41o3107bMQ0O", "123": "https://buy.stripe.com/7sY8wP5zf80C8Qv8szbMQ0P", "124": "https://buy.stripe.com/4gM5kDf9P2Gid6L7ovbMQ0Q", "125": "https://buy.stripe.com/eVq5kDbXD2Gid6L6krbMQ0R", "134": "https://buy.stripe.com/dRm4gz3r71Ce3wb5gnbMQ0S", "135": "https://buy.stripe.com/5kQ9AT2n3dkW6In4cjbMQ0T", "145": "https://buy.stripe.com/bJe28rgdTcgSc2HbELbMQ0U", "234": "https://buy.stripe.com/dRm7sL5zfep04AfbELbMQ0V", "235": "https://buy.stripe.com/cNi28r0eVgx84Af9wDbMQ0W", "245": "https://buy.stripe.com/aFa9AT4vbgx87Mr5gnbMQ0X", "345": "https://buy.stripe.com/14A00j1iZft4d6L107bMQ0Y", "1234": "https://buy.stripe.com/bJe9AT1iZ2GieaP4cjbMQ0Z", "1235": "https://buy.stripe.com/eVq4gz4vba8K4Af5gnbMQ10", "1245": "https://buy.stripe.com/14A6oHaTz6WyfeTbELbMQ11", "1345": "https://buy.stripe.com/9B66oHe5Lep09Uz4cjbMQ12", "2345": "https://buy.stripe.com/cNidR9d1H4Oq5Ej6krbMQ13", "12345": "https://buy.stripe.com/28E6oH5zfcgS0jZaAHbMQ14"};
+const ebBoxes=[...document.querySelectorAll('[data-eb]')];
+function ebSel(){return ebBoxes.filter(x=>x.checked).map(x=>x.dataset.eb).sort().join('')}
+function ebUpd(){let t=27.99,h='';ebBoxes.forEach(x=>{x.closest('.bump3').classList.toggle('on',x.checked);if(x.checked){t+=+x.dataset.p;h+='<div><span>Ebook · '+x.dataset.t+'</span><span>'+(+x.dataset.p).toFixed(2).replace('.',',')+' €</span></div>'}});$('lebs').innerHTML=h;$('tot').textContent=t.toFixed(2).replace('.',',')+' €'}
+ebBoxes.forEach(x=>x.addEventListener('change',ebUpd));ebUpd();
 $('back').addEventListener('click',e=>{e.preventDefault();step(1)});
-$('pbtn').addEventListener('click',()=>{const url=$('bumpchk').checked?PAY_PACK:PAY_URL;
- try{localStorage.setItem('emmi_pack_elegido',$('bumpchk').checked?'1':'0')}catch(e){}
+$('pbtn').addEventListener('click',()=>{const k=ebSel();const url=EBL[k]||EBL[''];
+ try{localStorage.setItem('emmi_eb_elegido',k)}catch(e){}
  location.href=url+'?prefilled_email='+encodeURIComponent(REG.email||$('re').value.trim());});
 function calc(){const s=+$('sal').value||0,m=+$('mes').value||0;$('r1').textContent=eur(s*m);$('r2').textContent=eur(s)}
 ['sal','mes'].forEach(i=>$(i).addEventListener('input',calc));calc();

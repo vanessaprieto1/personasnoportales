@@ -78,6 +78,13 @@ footer{font-family:var(--mont);font-size:12px;color:var(--soft);text-align:cente
   <div class="next"><a class="ghost" href="acceso-16968a.html">Ir a mi acceso a la clase →</a></div>
 </div>
 <footer>© EMMI LATAM LLC · Para tu uso personal. Por favor, no lo compartas.</footer>
-<script>try{localStorage.setItem('emmi_pack','1')}catch(e){}</script>
+<script>const EBK=['','checklist-entrevista-0bf591','cuando-no-te-contestan-ac5b65','primeras-2-semanas-a67e95','foto-perfil-892db1','por-que-espana-df4801'];
+const EBBUY=['','https://buy.stripe.com/7sY3cvd1H4Oq9UzbELbMQ0s','https://buy.stripe.com/3cIeVd5zfft41o39wDbMQ0t','https://buy.stripe.com/5kQcN55zf94G6In107bMQ0u','https://buy.stripe.com/4gMaEX7Hn4Oq1o338fbMQ0v','https://buy.stripe.com/9B6dR99Pv5Su1o3dMTbMQ0w'];
+const EBPR=['','9,99','8,79','7,99','7,79','6,99'];
+function ebOwned(){let s='';try{s=localStorage.getItem('emmi_eb')||'';if(localStorage.getItem('emmi_pack')==='1')s+='12345'}catch(e){}const q=new URLSearchParams(location.search);s+=(q.get('eb')||'');if(q.get('pack')==='1')s+='12345';s=[...new Set(s.replace(/[^1-5]/g,''))].sort().join('');try{localStorage.setItem('emmi_eb',s)}catch(e){}return s}
+function ebNum(a){const h=a.getAttribute('href')||'';return EBK.findIndex((k,i)=>i&&h.indexOf(k)>-1)}
+const own=ebOwned();
+document.querySelectorAll('.bks a,.got li').forEach(el=>{const a=el.tagName==='A'?el:el.querySelector('a');const n=ebNum(a);if(own.indexOf(String(n))<0){if(el.tagName==='A'){el.style.opacity='.35';el.href=EBBUY[n];el.title='Añadir por '+EBPR[n]+' €'}else{a.href=EBBUY[n];a.textContent+=' · añadir por '+EBPR[n]+' €'}}});
+</script>
 </body>
 </html>
