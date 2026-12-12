@@ -347,17 +347,38 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";font-fam
 <div class="ov" id="reg" role="dialog" aria-modal="true" aria-labelledby="regt">
  <div class="modal">
   <button class="x" type="button" data-close aria-label="Cerrar">×</button>
-  <div class="steps"><div class="on">1 · Tus datos</div><div>2 · Pago seguro</div></div>
-  <h3 id="regt" style="font-family:var(--serif);font-size:24px;margin:0 0 6px">Reserva tu lugar en la clase</h3>
-  <p style="font-size:15px;color:var(--soft);margin:0 0 14px">Aquí te mando tu acceso y el recordatorio antes de la clase.</p>
+  <div class="steps"><div class="on" id="st1">1 · Tus datos</div><div id="st2">2 · Tu pedido</div></div>
   <form id="regf" class="f" novalidate>
-   <div><label for="rn">Nombre</label><input id="rn" name="name" autocomplete="given-name" required></div>
-   <div><label for="re">Correo</label><input id="re" name="email" type="email" autocomplete="email" required></div>
-   <div><label for="rw">WhatsApp (con indicativo del país)</label><input id="rw" name="phone" type="tel" autocomplete="tel" placeholder="+57 300 000 0000" required></div>
-   <p id="rerr" style="color:#b3261e;font-size:14px;margin:0;min-height:1em"></p>
-   <div class="lines"><div><span>Entrada a la clase Personas, no portales</span><span>27,99 €</span></div></div>
-   <button class="cta" type="submit" id="rbtn" style="width:100%;font-size:21px;padding:16px 20px">Continuar al pago →</button>
-   <p style="font-size:13px;color:var(--soft);text-align:center;margin:4px 0 0">Pago con tarjeta en Stripe. Tus datos no se comparten con nadie.</p>
+   <div id="p1">
+    <h3 id="regt" style="font-family:var(--serif);font-size:24px;margin:0 0 6px">Reserva tu lugar en la clase</h3>
+    <p style="font-size:15px;color:var(--soft);margin:0 0 14px">Aquí te mando tu acceso, el enlace de Zoom y el recordatorio antes de la clase.</p>
+    <div class="f">
+     <div><label for="rn">Nombre</label><input id="rn" name="name" autocomplete="given-name" required></div>
+     <div><label for="re">Correo</label><input id="re" name="email" type="email" autocomplete="email" required></div>
+     <div><label for="rw">WhatsApp (con indicativo del país)</label><input id="rw" name="phone" type="tel" autocomplete="tel" placeholder="+57 300 000 0000" required></div>
+    </div>
+    <p id="rerr" style="color:#b3261e;font-size:14px;margin:8px 0 0;min-height:1em"></p>
+    <button class="cta" type="submit" id="rbtn" style="width:100%;font-size:21px;padding:16px 20px">Continuar →</button>
+    <p style="font-size:13px;color:var(--soft);text-align:center;margin:8px 0 0">Tus datos no se comparten con nadie.</p>
+   </div>
+   <div id="p2" hidden>
+    <h3 style="font-family:var(--serif);font-size:24px;margin:0 0 6px">Ya casi, <span id="pname"></span></h3>
+    <p style="font-size:15px;color:var(--soft);margin:0 0 12px">Revisa tu pedido antes de pagar.</p>
+    <label class="bump2" for="bumpchk">
+     <span class="bh"><input type="checkbox" id="bumpchk"> <b>Sí, añade los 5 ebooks por solo 9,99 €</b></span>
+     <span class="shelf5" aria-hidden="true">
+      <i class="bk c1"><em>Checklist del día de tu entrevista</em></i><i class="bk c2"><em>Cuando no te contestan</em></i><i class="bk c3"><em>Tus primeras 2 semanas en España</em></i><i class="bk c4"><em>Tu foto de perfil profesional</em></i><i class="bk c5"><em>Por qué España</em></i>
+     </span>
+     <span class="bt">Para leer antes y después de la clase: qué revisar el día de tu entrevista, qué hacer cuando no te contestan, tus primeras dos semanas al llegar, tu foto profesional y por qué España. Por separado costarían 41,55 €. <b>Solo aquí, 9,99 € los cinco.</b></span>
+    </label>
+    <div class="lines" style="margin-top:12px">
+     <div><span>Entrada a la clase Personas, no portales</span><span>27,99 €</span></div>
+     <div id="lpack" hidden><span>Los 5 ebooks de EMMI</span><span>9,99 €</span></div>
+    </div>
+    <div class="tot"><span>Total</span><span id="tot">27,99 €</span></div>
+    <button class="cta" type="button" id="pbtn" style="width:100%;font-size:21px;padding:16px 20px;margin-top:14px">Completar mi pedido →</button>
+    <p style="font-size:13px;color:var(--soft);text-align:center;margin:8px 0 0">Pago seguro con tarjeta en Stripe. <a href="#" id="back" style="color:var(--soft)">← Volver</a></p>
+   </div>
   </form>
  </div>
 </div>
@@ -374,6 +395,18 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";font-fam
 .bump input{width:20px;height:20px;margin-top:2px;accent-color:var(--red)}.bump .h{font-weight:800;color:#b3261e;font-size:15px;background:#fff1a8;display:inline;padding:0 3px}.bump p{margin:.3em 0 0;font-size:14px;line-height:1.45;color:#333}
 .tot{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px;margin-top:12px;font-weight:800}
 .lines{font-size:14px;color:var(--soft)}.lines span:last-child{white-space:nowrap}.lines div{display:flex;justify-content:space-between;gap:10px}
+
+.bump2{display:block;border:2px dashed #ff6240;background:#fffaf5;border-radius:10px;padding:14px;cursor:pointer}
+.bump2 .bh{display:flex;gap:10px;align-items:center;font-size:16px;color:#b3261e}.bump2 .bh b{background:#fff1a8;padding:1px 4px}
+.bump2 input{width:22px;height:22px;accent-color:#ff6240;flex:none}
+.bump2 .bt{display:block;font-size:14px;line-height:1.5;color:#333;margin-top:10px}
+.shelf5{display:flex;gap:8px;margin-top:12px;justify-content:flex-start}
+.bk{display:flex;align-items:flex-end;width:54px;height:76px;border-radius:2px 6px 6px 2px;padding:6px 5px 7px 9px;position:relative;font-style:normal;box-shadow:inset 5px 0 0 rgba(0,0,0,.25),2px 3px 8px rgba(0,0,0,.25);background:linear-gradient(155deg,#13204f 0%,#0b1230 70%);flex:none}
+.bk::before{content:"EMMI";position:absolute;top:6px;left:9px;font:700 6px/1 Montserrat,Arial,sans-serif;letter-spacing:1.5px;color:#E7C58A}
+.bk::after{content:"";position:absolute;left:9px;right:5px;top:15px;height:1px;background:#E7C58A;opacity:.6}
+.bk em{font:600 7.2px/1.2 Georgia,serif;color:#F7EBDD;font-style:normal}
+.bk.c2{background:linear-gradient(155deg,#5a1f1a,#2a0e0c)}.bk.c3{background:linear-gradient(155deg,#1f3b34,#0d1d19)}.bk.c4{background:linear-gradient(155deg,#3b2c55,#1a1229)}.bk.c5{background:linear-gradient(155deg,#7a4a12,#3b230a)}
+@media (max-width:420px){.bk{width:46px;height:66px}.bk em{font-size:6.4px}}
 </style>
 <script>
 // Link de pago de Stripe (entrada + bonos opcionales). Vacío = todavía no conectado.
@@ -388,35 +421,43 @@ const BUMPS=[
  ['Tu foto de perfil profesional',7.79,'Cómo tiene que ser la foto que acompaña tu CV y tu perfil, con ejemplos.'],
  ['Por qué España',6.99,'Lo que tiene España para un médico latino: sueldos, ciudades y estilo de vida.']
 ];
-// Primera clase: martes 15-dic-2026 a las 18:00 hora Colombia/Perú (23:00 UTC). Después, cada día a la misma hora hasta el 6-ene.
-const FIRST=Date.UTC(2026,11,15,23,0), LAST=Date.UTC(2027,0,6,23,0), DAY=864e5;
+// Primera clase: miércoles 16-dic-2026 a las 18:00 hora Colombia/Perú (23:00 UTC). Después, cada día a la misma hora hasta el 6-ene.
+const FIRST=Date.UTC(2026,11,16,23,0), LAST=Date.UTC(2027,0,6,23,0), DAY=864e5;
 const $=id=>document.getElementById(id),eur=v=>v.toLocaleString('es-ES',{minimumFractionDigits:2})+' €',p2=n=>String(n).padStart(2,'0');
 function next(){const now=Date.now();let t=Math.max(FIRST,FIRST+Math.ceil((now-FIRST)/DAY)*DAY);return t>LAST?null:t}
 const fmt=new Intl.DateTimeFormat('es',{weekday:'long',day:'numeric',month:'long'});
 const fmtT=new Intl.DateTimeFormat('es',{hour:'numeric',minute:'2-digit'});
 let fmtZ;try{fmtZ=new Intl.DateTimeFormat('en',{timeZoneName:'shortOffset'})}catch(e){fmtZ=new Intl.DateTimeFormat('en',{timeZoneName:'short'})}
 const zone=t=>(fmtZ.formatToParts(new Date(t)).find(x=>x.type=='timeZoneName')||{}).value||'';
-// Registro antes de pagar: se guarda en MailerLite (grupo Clase PNP · Registrados) y luego va a Stripe con el correo ya puesto.
+// Registro antes de pagar: MailerLite (grupo Clase PNP · Registrados) → paso 2 con el extra → Stripe con el correo ya puesto.
 const ML_REG='https://assets.mailerlite.com/jsonp/2722398/forms/206670945384925135/subscribe';
+const PAY_PACK='https://buy.stripe.com/dRm00j2n380C1o3fV1bMQ0y'; // entrada + 5 ebooks
 const ov=$('reg');let lastBtn=null;
-function openReg(b){lastBtn=b;ov.classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>$('rn').focus(),50)}
+function step(n){$('p1').hidden=n!==1;$('p2').hidden=n!==2;$('st1').classList.toggle('on',n===1);$('st2').classList.toggle('on',n===2)}
+function openReg(b){lastBtn=b;step(1);ov.classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>$('rn').focus(),50)}
 function closeReg(){ov.classList.remove('on');document.body.style.overflow='';if(lastBtn)lastBtn.focus()}
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openReg(b)));
 ov.addEventListener('click',e=>{if(e.target===ov||e.target.hasAttribute('data-close'))closeReg()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('on'))closeReg()});
 try{const s=JSON.parse(localStorage.getItem('emmi_reg')||'{}');if(s.email){$('rn').value=s.name||'';$('re').value=s.email;$('rw').value=s.phone||''}}catch(e){}
+let REG={};
 $('regf').addEventListener('submit',async e=>{e.preventDefault();
  const name=$('rn').value.trim(),email=$('re').value.trim(),phone=$('rw').value.trim();
  if(!name){$('rerr').textContent='Escribe tu nombre.';return $('rn').focus()}
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){$('rerr').textContent='Revisa tu correo: ahí te llega el acceso.';return $('re').focus()}
  if(phone.replace(/\D/g,'').length<8){$('rerr').textContent='Escribe tu WhatsApp con el indicativo del país.';return $('rw').focus()}
  $('rerr').textContent='';const btn=$('rbtn');btn.disabled=true;btn.textContent='Un segundo…';
- try{localStorage.setItem('emmi_reg',JSON.stringify({name,email,phone}))}catch(e){}
+ REG={name,email,phone};try{localStorage.setItem('emmi_reg',JSON.stringify(REG))}catch(e){}
  const fd=new FormData();fd.append('fields[name]',name);fd.append('fields[email]',email);fd.append('fields[phone]',phone);fd.append('ml-submit','1');fd.append('anticsrf','true');
  const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),5000);
  try{await fetch(ML_REG,{method:'POST',body:fd,signal:ctl.signal})}catch(e){}clearTimeout(to);
- location.href=PAY_URL+'?prefilled_email='+encodeURIComponent(email);
+ btn.disabled=false;btn.textContent='Continuar →';$('pname').textContent=name.split(' ')[0];step(2);
 });
+$('bumpchk').addEventListener('change',e=>{const on=e.target.checked;$('lpack').hidden=!on;$('tot').textContent=on?'37,98 €':'27,99 €'});
+$('back').addEventListener('click',e=>{e.preventDefault();step(1)});
+$('pbtn').addEventListener('click',()=>{const url=$('bumpchk').checked?PAY_PACK:PAY_URL;
+ try{localStorage.setItem('emmi_pack_elegido',$('bumpchk').checked?'1':'0')}catch(e){}
+ location.href=url+'?prefilled_email='+encodeURIComponent(REG.email||$('re').value.trim());});
 function calc(){const s=+$('sal').value||0,m=+$('mes').value||0;$('r1').textContent=eur(s*m);$('r2').textContent=eur(s)}
 ['sal','mes'].forEach(i=>$(i).addEventListener('input',calc));calc();
 function tick(){const t=next();if(!t){document.querySelectorAll('[data-when],[data-full]').forEach(e=>e.textContent='la próxima cohorte');return}

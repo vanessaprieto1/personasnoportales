@@ -39,6 +39,13 @@ section{padding:40px 0}
 .price{font-family:var(--mont);font-weight:700;font-size:16px;color:var(--navy);text-align:right;white-space:nowrap}
 .price a{display:block;margin-top:8px;font-size:14px;color:#fff;background:var(--navy);border-radius:8px;padding:9px 14px;text-decoration:none}
 @media (max-width:560px){.book{grid-template-columns:60px 1fr}.cover{width:60px;height:80px}.price{grid-column:1/-1;text-align:left;display:flex;align-items:center;justify-content:space-between}.price a{margin:0}}
+.shelf2{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 18px}
+.bk{display:flex;align-items:flex-end;width:78px;height:110px;border-radius:2px 7px 7px 2px;padding:8px 7px 9px 12px;position:relative;text-decoration:none;box-shadow:inset 6px 0 0 rgba(0,0,0,.25),3px 4px 10px rgba(0,0,0,.25);background:linear-gradient(155deg,#13204f 0%,#0b1230 70%);flex:none}
+.bk::before{content:"EMMI";position:absolute;top:8px;left:12px;font:700 7px/1 var(--mont);letter-spacing:2px;color:#E7C58A}
+.bk::after{content:"";position:absolute;left:12px;right:7px;top:19px;height:1px;background:#E7C58A;opacity:.6}
+.bk em{font:600 9.5px/1.25 var(--serif);color:#F7EBDD;font-style:normal}
+.bk.c2{background:linear-gradient(155deg,#5a1f1a,#2a0e0c)}.bk.c3{background:linear-gradient(155deg,#1f3b34,#0d1d19)}.bk.c4{background:linear-gradient(155deg,#3b2c55,#1a1229)}.bk.c5{background:linear-gradient(155deg,#7a4a12,#3b230a)}
+.locked .bk{pointer-events:none;filter:saturate(.85)}
 .offer{background:var(--navy);color:#fff;border-radius:16px;padding:34px 30px;text-align:center}
 .offer h2{color:#fff}.offer p{color:#D8DAEA}
 .zoombox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 22px;text-align:center;margin:20px 0}.zoombox p{margin:0 0 14px;font-size:18px}.zoombox .tiny{font-family:var(--mont);font-size:13px;color:var(--soft);margin:14px 0 0}
@@ -77,23 +84,13 @@ footer{font-family:var(--mont);font-size:12px;color:var(--soft);text-align:cente
 
   <section id="confirm" hidden>
     <div class="card">
-      <h2 style="font-size:24px">Confirma tu correo</h2>
-      <p style="font-size:17px;color:var(--soft)">Así te llega el recordatorio una hora antes de la clase y el botón para entrar.</p>
-      <form id="cf" class="cf"><input id="cfe" type="email" autocomplete="email" placeholder="tu@correo.com" required><button class="btn" type="submit">Confirmar</button></form>
+      <h2 style="font-size:24px">Confirma tus datos</h2>
+      <p style="font-size:17px;color:var(--soft)">Para mandarte el enlace de Zoom y el recordatorio una hora antes de la clase.</p>
+      <form id="cf" class="cf" style="display:grid;gap:10px"><input id="cfn" autocomplete="given-name" placeholder="Tu nombre" required><input id="cfe" type="email" autocomplete="email" placeholder="tu@correo.com" required><input id="cfw" type="tel" autocomplete="tel" placeholder="WhatsApp con indicativo (+57 300…)" required><button class="btn" type="submit">Confirmar mis datos</button></form>
       <p id="cfok" style="color:#1d7a3a;font-size:16px;margin:10px 0 0" hidden>Listo. Revisa también promociones y spam.</p>
     </div>
   </section>
 
-  <section id="curso" hidden>
-    <div class="offer">
-      <div class="eyebrow" style="color:#FFB49F">Solo para quien ya tiene su entrada</div>
-      <h2>El curso completo, para avanzar a tu ritmo</h2>
-      <p>La clase te da el mapa. El curso te lleva paso a paso: tu CV para España, tu carta, a quién escribir y qué decirle, y cómo prepararte para la entrevista. Son las clases que grabé para mis alumnos, en video, para ver desde el celular.</p>
-      <p style="font-size:16px">Más de cien clases cortas. Entras en el momento en que pagas y lo ves cuando quieras.</p>
-      <p><a class="btn" id="cursobtn" href="#">Lo quiero · <span id="cursoprecio">97 €</span> →</a></p>
-      <p style="font-size:14px">Acceso personal. Por favor, no lo compartas.</p>
-    </div>
-  </section>
 
   <section>
     <h2>Lo que pasa ahora</h2>
@@ -108,14 +105,18 @@ footer{font-family:var(--mont);font-size:12px;color:var(--soft);text-align:cente
 
   <section>
     <div class="eyebrow">Para leer antes o después de la clase</div>
-    <h2>Mis ebooks, uno por tema</h2>
-    <p style="color:var(--soft)">Cortos, prácticos y escritos como te lo explicaría en una llamada. Compras solo el que necesitas y lo lees desde el celular.</p>
-    <div class="shelf">
-      <div class="book"><div class="cover">Checklist del día de tu entrevista</div><div><h3>Checklist del día de tu entrevista</h3><p>Qué revisar la noche antes y la mañana de tu entrevista, para llegar sin dudas.</p></div><div class="price">9,99 €<a href="https://buy.stripe.com/7sY3cvd1H4Oq9UzbELbMQ0s">Lo quiero</a></div></div>
-      <div class="book"><div class="cover">Cuando no te contestan</div><div><h3>Cuando no te contestan</h3><p>Qué hacer cuando escribes y no hay respuesta: cuándo volver a escribir y qué decir.</p></div><div class="price">8,79 €<a href="https://buy.stripe.com/3cIeVd5zfft41o39wDbMQ0t">Lo quiero</a></div></div>
-      <div class="book"><div class="cover">Tus primeras 2 semanas en España</div><div><h3>Tus primeras 2 semanas en España</h3><p>Lo que tienes que resolver al llegar, en orden, para no perder días.</p></div><div class="price">7,99 €<a href="https://buy.stripe.com/5kQcN55zf94G6In107bMQ0u">Lo quiero</a></div></div>
-      <div class="book"><div class="cover">Tu foto de perfil profesional</div><div><h3>Tu foto de perfil profesional</h3><p>Cómo tiene que ser la foto que acompaña tu CV y tu perfil, y cuándo no ponerla.</p></div><div class="price">7,79 €<a href="https://buy.stripe.com/4gMaEX7Hn4Oq1o338fbMQ0v">Lo quiero</a></div></div>
-      <div class="book"><div class="cover">Por qué España</div><div><h3>Por qué España</h3><p>Lo que tiene España para un médico latino: la vía PAC, ciudades y estilo de vida.</p></div><div class="price">6,99 €<a href="https://buy.stripe.com/9B6dR99Pv5Su1o3dMTbMQ0w">Lo quiero</a></div></div>
+    <h2 id="ebt">Los 5 ebooks de EMMI</h2>
+    <div class="shelf2">
+      <a class="bk" href="ebook/checklist-entrevista-0bf591.html" data-book><em>Checklist del día de tu entrevista</em></a>
+      <a class="bk c2" href="ebook/cuando-no-te-contestan-ac5b65.html" data-book><em>Cuando no te contestan</em></a>
+      <a class="bk c3" href="ebook/primeras-2-semanas-a67e95.html" data-book><em>Tus primeras 2 semanas en España</em></a>
+      <a class="bk c4" href="ebook/foto-perfil-892db1.html" data-book><em>Tu foto de perfil profesional</em></a>
+      <a class="bk c5" href="ebook/por-que-espana-df4801.html" data-book><em>Por qué España</em></a>
+    </div>
+    <div class="card" id="packoffer">
+      <p style="margin:0 0 6px">Qué revisar el día de tu entrevista, qué hacer cuando no te contestan, tus primeras dos semanas al llegar, tu foto profesional y por qué España. Cortos y para leer desde el celular.</p>
+      <p style="margin:0;font-family:var(--mont);font-size:15px;color:var(--soft)">Los cinco por <b style="color:var(--navy);font-size:20px">9,99 €</b> <s>41,55 €</s></p>
+      <p style="margin:16px 0 0"><a class="btn" id="packbtn" href="https://buy.stripe.com/eVqaEX0eVbcO7MreQXbMQ0z">Quiero los 5 ebooks →</a></p>
     </div>
   </section>
 
@@ -130,15 +131,15 @@ footer{font-family:var(--mont);font-size:12px;color:var(--soft);text-align:cente
 
 <script>
 // ENLACE DE ZOOM de la clase diaria (webinar recurrente con Simulive). Vacío = todavía no creado.
-const ZOOM_URL='';
+const ZOOM_URL='https://us06web.zoom.us/j/83897771237?pwd=0bCb3ZG9krRFbospO93AKJJEpQQDDr.1';
 // Repetición: enlace para compartir de la grabación (Zoom, YouTube oculto o Vimeo). Vacío = no se muestra.
 const REPLAY_URL='';
 // Curso completo (upsell). Vacío = la oferta no se muestra.
 const CURSO_PAY_URL='https://buy.stripe.com/fZu7sL4vb2Gi4Af107bMQ0x';
 // MailerLite: marca a esta persona como compradora (grupo Clase PNP · Compradores).
 const ML_BUY='https://assets.mailerlite.com/jsonp/2722398/forms/206670946273068196/subscribe';
-// Primera clase: martes 15-dic a las 18:00 hora Colombia (23:00 UTC). Se repite cada día a la misma hora hasta el 6-ene.
-const FIRST=Date.UTC(2026,11,15,23,0), LAST=Date.UTC(2027,0,6,23,0), DAY=864e5, LIVE=150*60e3, EARLY=15*60e3;
+// Primera clase: miércoles 16-dic a las 18:00 hora Colombia (23:00 UTC). Se repite cada día a la misma hora hasta el 6-ene.
+const FIRST=Date.UTC(2026,11,16,23,0), LAST=Date.UTC(2027,0,6,23,0), DAY=864e5, LIVE=150*60e3, EARLY=15*60e3;
 const $=id=>document.getElementById(id),p2=n=>String(n).padStart(2,'0');
 const fmt=new Intl.DateTimeFormat('es',{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'});
 const fmtCO=new Intl.DateTimeFormat('es-CO',{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit',timeZone:'America/Bogota'});
@@ -170,16 +171,20 @@ tick();setInterval(tick,1000);
 $('y').textContent=new Date().getFullYear();
 // Curso
 // Marcar compra en MailerLite (una sola vez por navegador)
-function markBuyer(email,name){const fd=new FormData();fd.append('fields[email]',email);if(name)fd.append('fields[name]',name);fd.append('ml-submit','1');fd.append('anticsrf','true');
- return fetch(ML_BUY,{method:'POST',body:fd}).then(()=>{try{localStorage.setItem('emmi_buyer',email)}catch(e){}}).catch(()=>{})}
+function markBuyer(d){const fd=new FormData();fd.append('fields[email]',d.email);if(d.name)fd.append('fields[name]',d.name);if(d.phone)fd.append('fields[phone]',d.phone);fd.append('ml-submit','1');fd.append('anticsrf','true');
+ return fetch(ML_BUY,{method:'POST',body:fd}).then(()=>{try{localStorage.setItem('emmi_buyer',d.email)}catch(e){}}).catch(()=>{})}
 let reg={};try{reg=JSON.parse(localStorage.getItem('emmi_reg')||'{}')}catch(e){}
-if(CURSO_PAY_URL){$('curso').hidden=false;$('cursobtn').href=CURSO_PAY_URL+(reg.email?'?prefilled_email='+encodeURIComponent(reg.email):'')}
+let pack=false;try{pack=localStorage.getItem('emmi_pack')==='1'}catch(e){}
+if(pack){$('packoffer').hidden=true;$('ebt').textContent='Tus 5 ebooks'}else{document.querySelector('.shelf2').classList.add('locked')}
+if(reg.email&&!pack)$('packbtn').href+='?prefilled_email='+encodeURIComponent(reg.email);
 let done=null;try{done=localStorage.getItem('emmi_buyer')}catch(e){}
 const paid=new URLSearchParams(location.search).has('session_id');
-if(paid&&reg.email&&done!==reg.email){markBuyer(reg.email,reg.name)}
-else if(!reg.email&&!done){$('confirm').hidden=false}
-$('cf').addEventListener('submit',e=>{e.preventDefault();const em=$('cfe').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return $('cfe').focus();
- markBuyer(em).then(()=>{$('cf').hidden=true;$('cfok').hidden=false})});
+if(reg.email&&reg.name&&reg.phone){if(paid&&done!==reg.email)markBuyer(reg)}
+else if(!done){$('confirm').hidden=false}
+$('cf').addEventListener('submit',e=>{e.preventDefault();const d={name:$('cfn').value.trim(),email:$('cfe').value.trim(),phone:$('cfw').value.trim()};
+ if(!d.name)return $('cfn').focus();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email))return $('cfe').focus();if(d.phone.replace(/\D/g,'').length<8)return $('cfw').focus();
+ try{localStorage.setItem('emmi_reg',JSON.stringify(d))}catch(e){}
+ markBuyer(d).then(()=>{$('cf').hidden=true;$('cfok').hidden=false})});
 </script>
 </body>
 </html>
