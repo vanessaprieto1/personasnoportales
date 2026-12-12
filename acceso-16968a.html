@@ -88,9 +88,9 @@ footer{font-family:var(--mont);font-size:12px;color:var(--soft);text-align:cente
     <div class="offer">
       <div class="eyebrow" style="color:#FFB49F">Solo para quien ya tiene su entrada</div>
       <h2>El curso completo, para avanzar a tu ritmo</h2>
-      <p>La clase te da el mapa. El curso te lleva paso a paso: tu CV para España, tu carta, a quién escribir y qué decirle, y cómo prepararte para la entrevista. Son las lecciones que grabé para mis alumnos, en video, para ver desde el celular.</p>
-      <p style="font-size:16px">Entras en el momento en que pagas y es tuyo para siempre.</p>
-      <p><a class="btn" id="cursobtn" href="#">Quiero el curso completo · <span id="cursoprecio">97 €</span> →</a></p>
+      <p>La clase te da el mapa. El curso te lleva paso a paso: tu CV para España, tu carta, a quién escribir y qué decirle, y cómo prepararte para la entrevista. Son las clases que grabé para mis alumnos, en video, para ver desde el celular.</p>
+      <p style="font-size:16px">Más de cien clases cortas. Entras en el momento en que pagas y lo ves cuando quieras.</p>
+      <p><a class="btn" id="cursobtn" href="#">Lo quiero · <span id="cursoprecio">97 €</span> →</a></p>
       <p style="font-size:14px">Acceso personal. Por favor, no lo compartas.</p>
     </div>
   </section>
@@ -134,7 +134,7 @@ const ZOOM_URL='';
 // Repetición: enlace para compartir de la grabación (Zoom, YouTube oculto o Vimeo). Vacío = no se muestra.
 const REPLAY_URL='';
 // Curso completo (upsell). Vacío = la oferta no se muestra.
-const CURSO_PAY_URL='';
+const CURSO_PAY_URL='https://buy.stripe.com/fZu7sL4vb2Gi4Af107bMQ0x';
 // MailerLite: marca a esta persona como compradora (grupo Clase PNP · Compradores).
 const ML_BUY='https://assets.mailerlite.com/jsonp/2722398/forms/206670946273068196/subscribe';
 // Primera clase: miércoles 16-dic a las 18:00 hora Colombia (23:00 UTC). Se repite cada día a la misma hora hasta el 6-ene.
@@ -169,11 +169,11 @@ function tick(){const now=Date.now(),s0=slot(now);
 tick();setInterval(tick,1000);
 $('y').textContent=new Date().getFullYear();
 // Curso
-if(CURSO_PAY_URL){$('curso').hidden=false;$('cursobtn').href=CURSO_PAY_URL}
 // Marcar compra en MailerLite (una sola vez por navegador)
 function markBuyer(email,name){const fd=new FormData();fd.append('fields[email]',email);if(name)fd.append('fields[name]',name);fd.append('ml-submit','1');fd.append('anticsrf','true');
  return fetch(ML_BUY,{method:'POST',body:fd}).then(()=>{try{localStorage.setItem('emmi_buyer',email)}catch(e){}}).catch(()=>{})}
 let reg={};try{reg=JSON.parse(localStorage.getItem('emmi_reg')||'{}')}catch(e){}
+if(CURSO_PAY_URL){$('curso').hidden=false;$('cursobtn').href=CURSO_PAY_URL+(reg.email?'?prefilled_email='+encodeURIComponent(reg.email):'')}
 let done=null;try{done=localStorage.getItem('emmi_buyer')}catch(e){}
 const paid=new URLSearchParams(location.search).has('session_id');
 if(paid&&reg.email&&done!==reg.email){markBuyer(reg.email,reg.name)}
