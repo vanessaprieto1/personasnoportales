@@ -497,6 +497,13 @@ ov.addEventListener('click',e=>{if(e.target===ov||e.target.hasAttribute('data-cl
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('on'))closeReg()});
 try{const s=JSON.parse(localStorage.getItem('emmi_reg')||'{}');if(s.email){$('rn').value=s.name||'';$('re').value=s.email;ccFill('rw',s.phone||'')}}catch(e){}
 let REG={};
+// Guardar los datos sí o sí antes de pagar: hasta 3 intentos a MailerLite y, al pulsar pagar, un envío extra (sendBeacon).
+function mlForm(r){const fd=new FormData();fd.append('fields[name]',r.name);fd.append('fields[email]',r.email);fd.append('fields[phone]',r.phone);fd.append('ml-submit','1');fd.append('anticsrf','true');return fd}
+async function mlSave(r){for(let i=0;i<3;i++){const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),6000);
+ try{await fetch(ML_REG,{method:'POST',mode:'no-cors',keepalive:true,body:mlForm(r),signal:ctl.signal});clearTimeout(to);return true}catch(e){clearTimeout(to)}}
+ try{return navigator.sendBeacon(ML_REG,mlForm(r))}catch(e){return false}}
+// Copia en Stripe: WhatsApp|correo|nombre en client_reference_id (base64url), así queda aunque no pague.
+function refId(r){try{let s=[r.phone,r.email,r.name].join('|');let b='';for(let n=s.length;n>0;n--){b=btoa(unescape(encodeURIComponent(s.slice(0,n)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');if(b.length<=200)break}return b}catch(e){return ''}}
 $('regf').addEventListener('submit',async e=>{e.preventDefault();
  const name=$('rn').value.trim(),email=$('re').value.trim(),phone=ccValue('rw');
  if(!name){$('rerr').textContent='Escribe tu nombre.';return $('rn').focus()}
@@ -504,9 +511,7 @@ $('regf').addEventListener('submit',async e=>{e.preventDefault();
  if(phone.replace(/\D/g,'').length<8){$('rerr').textContent='Escribe tu número de WhatsApp.';return $('rw').focus()}
  $('rerr').textContent='';const btn=$('rbtn');btn.disabled=true;btn.textContent='Un segundo…';
  REG={name,email,phone};try{localStorage.setItem('emmi_reg',JSON.stringify(REG))}catch(e){}
- const fd=new FormData();fd.append('fields[name]',name);fd.append('fields[email]',email);fd.append('fields[phone]',phone);fd.append('ml-submit','1');fd.append('anticsrf','true');
- const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),5000);
- try{await fetch(ML_REG,{method:'POST',body:fd,signal:ctl.signal})}catch(e){}clearTimeout(to);
+ await mlSave(REG);
  btn.disabled=false;btn.textContent='Continuar →';$('pname').textContent=name.split(' ')[0];step(2);
  try{pxTrack('Lead',{content_name:'Clase PNP'})}catch(e){}
 });
@@ -519,7 +524,10 @@ $('back').addEventListener('click',e=>{e.preventDefault();step(1)});
 $('pbtn').addEventListener('click',()=>{const k=ebSel();const url=EBL[k]||EBL[''];
  try{const v=27.99+ebBoxes.filter(x=>x.checked).reduce((a,x)=>a+(+x.dataset.p),0);pxTrack('InitiateCheckout',{value:+v.toFixed(2),currency:'EUR',content_name:'Clase PNP'})}catch(e){}
  try{localStorage.setItem('emmi_eb_elegido',k)}catch(e){}
- location.href=url+'?prefilled_email='+encodeURIComponent(REG.email||$('re').value.trim());});
+ if(!REG.email){REG={name:$('rn').value.trim(),email:$('re').value.trim(),phone:ccValue('rw')}}
+ try{navigator.sendBeacon(ML_REG,mlForm(REG))}catch(e){}
+ const ref=refId(REG);
+ location.href=url+'?prefilled_email='+encodeURIComponent(REG.email)+(ref?'&client_reference_id='+ref:'');});
 function calc(){const s=+$('sal').value||0,m=+$('mes').value||0;$('r1').textContent=eur(s*m);$('r2').textContent=eur(s)}
 ['sal','mes'].forEach(i=>$(i).addEventListener('input',calc));calc();
 function tick(){const t=next();if(!t){document.querySelectorAll('[data-when],[data-full]').forEach(e=>e.textContent='la próxima cohorte');return}
