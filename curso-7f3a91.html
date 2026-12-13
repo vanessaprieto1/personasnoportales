@@ -50,6 +50,11 @@ footer{font-family:var(--mont);font-size:12px;color:var(--soft);text-align:cente
   <p>Todo lo que enseño, de la hoja de vida al primer día de trabajo en España. Más de cien clases cortas. Ve en orden y marca cada clase cuando la termines.</p>
   <div class="bar"><i id="bar"></i></div><div class="prog" id="prog">0 de 0 clases vistas</div>
 </div></section>
+<div id="mlbox" hidden style="max-width:680px;margin:18px auto 0;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:12px;font-family:var(--mont);font-size:15px;color:var(--ink)">
+  <p style="margin:0 0 10px"><b>Te mando el acceso al correo</b> para que no lo pierdas. Escribe el correo con el que pagaste:</p>
+  <form id="mlf" style="display:flex;gap:8px;flex-wrap:wrap"><input id="mln" placeholder="Tu nombre" required style="flex:1;min-width:140px;padding:10px;border:1px solid var(--line);border-radius:8px"><input id="mle" type="email" placeholder="Tu correo" required style="flex:2;min-width:180px;padding:10px;border:1px solid var(--line);border-radius:8px"><button style="padding:10px 16px;border:0;border-radius:8px;background:var(--acc);color:#fff;font-weight:800;cursor:pointer">Enviar</button></form>
+  <p id="mlok" hidden style="margin:10px 0 0;color:#1A7F4B">Listo. Revisa también promociones y spam.</p>
+</div>
 <div class="wrap">
   <main>
     <div class="player" id="player">Elige una clase de la lista</div>
@@ -80,6 +85,16 @@ document.getElementById('list').addEventListener('click',e=>{const b=e.target.cl
 document.getElementById('done').addEventListener('click',()=>{if(!cur)return;seen[cur.id]=!seen[cur.id];try{localStorage.setItem(KEY,JSON.stringify(seen))}catch(e){}open(cur.id)});
 render();open(flat.find(x=>!seen[x.id])?.id||flat[0].id);
 }
+</script>
+<script>
+(function(){var F='https://assets.mailerlite.com/jsonp/2722398/forms/206744611247359003/subscribe';
+function mark(d){var fd=new FormData();fd.append('fields[email]',d.email);if(d.name)fd.append('fields[name]',d.name);fd.append('ml-submit','1');fd.append('anticsrf','true');
+ return fetch(F,{method:'POST',body:fd}).then(function(){try{localStorage.setItem('emmi_curso',d.email)}catch(e){}}).catch(function(){})}
+var reg={},done=null;try{reg=JSON.parse(localStorage.getItem('emmi_reg')||'{}');done=localStorage.getItem('emmi_curso')}catch(e){}
+if(reg.email){if(done!==reg.email)mark(reg)}else if(!done){document.getElementById('mlbox').hidden=false}
+document.getElementById('mlf').addEventListener('submit',function(e){e.preventDefault();var d={name:document.getElementById('mln').value.trim(),email:document.getElementById('mle').value.trim()};
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email))return;mark(d).then(function(){document.getElementById('mlf').hidden=true;document.getElementById('mlok').hidden=false})});
+})();
 </script>
 </body>
 </html>
