@@ -31,12 +31,12 @@ footer{font-family:var(--mont);font-size:12px;color:var(--soft);text-align:cente
 <script src="px.js?v=2"></script>
 </head>
 <body>
-<div class="top">EMMI Despegue · Enero 2027 · Pago confirmado</div>
+<div class="top">EMMI Despegue · Pago confirmado</div>
 <main class="w">
   <header>
     <div class="check">✓</div>
     <h1>Ya tienes tu plaza<span id="nm"></span>.</h1>
-    <p class="sub">Estás dentro de <b>EMMI Despegue</b>. Empezamos el <b>jueves 7 de enero</b>.</p>
+    <p class="sub">Estás dentro de <b>EMMI Despegue</b>. Empiezas en el mes que elegiste al pagar.</p>
   </header>
 
   <section class="card" id="datos" hidden>
@@ -53,11 +53,11 @@ footer{font-family:var(--mont);font-size:12px;color:var(--soft);text-align:cente
   <section class="card">
     <div class="eyebrow">Lo que sigue</div>
     <ol class="steps">
-      <li><b>Entra ya al grupo de WhatsApp de tu cohorte.</b> Ahí van los avisos de las sesiones.</li>
+      <li><b>Si elegiste enero, entra ya al grupo de WhatsApp de tu cohorte.</b> Empezamos el jueves 7 de enero y ahí van los avisos de las sesiones. Si elegiste otro mes, te escribo antes de que empiece con tu grupo.</li>
       <li>Te llega un correo con tu acceso a la app. Revisa promociones y spam.</li>
-      <li>Antes del 7 de enero te escribo con el calendario de sesiones.</li>
+      <li>Antes de que empiece tu mes te escribo con el calendario de sesiones.</li>
     </ol>
-    <a class="btn wa" href="https://chat.whatsapp.com/EjWYnHdQIs5CSVHfJHn4Le" target="_blank" rel="noopener">Entrar al grupo de Despegue enero</a>
+    <a class="btn wa" href="https://chat.whatsapp.com/EjWYnHdQIs5CSVHfJHn4Le" target="_blank" rel="noopener">Entrar al grupo de enero</a>
   </section>
 
   <section class="card">
@@ -80,7 +80,7 @@ if(reg.name)$('nm').textContent=', '+reg.name.split(' ')[0];
 $('y').textContent=new Date().getFullYear();
 /* Píxel: una sola compra por sesión de Stripe */
 if(paid){let k='emmi_px_'+sid;let seen=false;try{seen=!!localStorage.getItem(k);localStorage.setItem(k,'1')}catch(e){}
- if(!seen){try{pxTrack('Purchase',{value:997,currency:'EUR',content_name:'EMMI Despegue enero'},sid)}catch(e){}}}
+ if(!seen){try{pxTrack('Purchase',{value:997,currency:'EUR',content_name:'EMMI Despegue'},sid)}catch(e){}}}
 /* Marca a la persona como compradora de Despegue en MailerLite (para que no le lleguen más correos de venta) */
 function mark(d){const fd=new FormData();fd.append('fields[email]',d.email);if(d.name)fd.append('fields[name]',d.name);fd.append('ml-submit','1');fd.append('anticsrf','true');
  return fetch(ML_DESP,{method:'POST',body:fd}).then(()=>{try{localStorage.setItem('emmi_despegue',d.email)}catch(e){}}).catch(()=>{})}
