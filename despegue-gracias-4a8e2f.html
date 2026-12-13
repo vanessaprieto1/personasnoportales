@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ya tienes tu plaza · EMMI Despegue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+:root{--bg:#FBFAF7;--bone:#F3F0EA;--ink:#0B0D21;--navy:#0B1230;--soft:#5A5866;--acc:#F4591F;--btn:#FF6240;--line:#E6E1D8;--ok:#1d7a3a;--wa:#1DA851;--serif:Georgia,"Times New Roman",serif;--mont:Montserrat,-apple-system,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:19px;line-height:1.6}
+.w{max-width:720px;margin:0 auto;padding:0 22px}
+.top{background:var(--navy);color:#fff;font-family:var(--mont);font-size:13px;letter-spacing:1.2px;text-transform:uppercase;padding:12px 10px;text-align:center}
+header{text-align:center;padding:38px 0 8px}
+.check{width:64px;height:64px;border-radius:50%;background:var(--ok);color:#fff;font:700 34px/64px var(--mont);margin:0 auto 16px}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.12;margin:0 0 12px;color:var(--navy);letter-spacing:-1px}
+h2{font-size:24px;line-height:1.2;margin:0 0 12px;color:var(--navy)}
+.sub{color:var(--soft);font-size:20px;max-width:580px;margin:0 auto}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:22px 0}
+.eyebrow{font-family:var(--mont);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--acc);margin-bottom:8px}
+ol.steps{margin:0;padding-left:22px}ol.steps li{padding:8px 0;border-bottom:1px solid var(--bone);font-size:17px}ol.steps li:last-child{border:0}
+.btn{display:block;text-align:center;font-family:var(--mont);font-weight:800;font-size:18px;color:#fff;background:var(--btn);border:0;border-radius:12px;padding:16px 20px;text-decoration:none;cursor:pointer;box-shadow:0 6px 0 #C93F22;margin-top:12px}
+.btn.wa{background:var(--wa);box-shadow:0 6px 0 #137a39}
+.cf{display:grid;gap:10px}
+.cf input{font:inherit;font-size:17px;padding:13px;border:1px solid #cfd3da;border-radius:8px;width:100%}
+.note{font-size:15px;color:var(--soft)}
+footer{font-family:var(--mont);font-size:12px;color:var(--soft);text-align:center;padding:10px 20px 40px}
+</style>
+<script src="px.js?v=2"></script>
+</head>
+<body>
+<div class="top">EMMI Despegue · Enero 2027 · Pago confirmado</div>
+<main class="w">
+  <header>
+    <div class="check">✓</div>
+    <h1>Ya tienes tu plaza<span id="nm"></span>.</h1>
+    <p class="sub">Estás dentro de <b>EMMI Despegue</b>. Empezamos el <b>jueves 7 de enero</b>.</p>
+  </header>
+
+  <section class="card" id="datos" hidden>
+    <h2>Confirma tu correo</h2>
+    <p class="note" style="margin:0 0 12px">Es el correo donde te llega tu acceso a la app y el calendario de sesiones.</p>
+    <form class="cf" id="cf">
+      <input id="cfn" placeholder="Tu nombre" autocomplete="given-name" required>
+      <input id="cfe" type="email" placeholder="tu@correo.com" autocomplete="email" required>
+      <button class="btn">Confirmar</button>
+    </form>
+    <p id="cfok" style="color:var(--ok);font-size:16px;margin:10px 0 0" hidden>Listo. Revisa también promociones y spam.</p>
+  </section>
+
+  <section class="card">
+    <div class="eyebrow">Lo que sigue</div>
+    <ol class="steps">
+      <li><b>Entra ya al grupo de WhatsApp de tu cohorte.</b> Ahí van los avisos de las sesiones.</li>
+      <li>Te llega un correo con tu acceso a la app. Revisa promociones y spam.</li>
+      <li>Antes del 7 de enero te escribo con el calendario de sesiones.</li>
+    </ol>
+    <a class="btn wa" href="https://chat.whatsapp.com/EjWYnHdQIs5CSVHfJHn4Le" target="_blank" rel="noopener">Entrar al grupo de Despegue enero</a>
+  </section>
+
+  <section class="card">
+    <div class="eyebrow">Tus bonus</div>
+    <p style="margin:0 0 4px;font-size:17px">Ya los tienes disponibles.</p>
+    <a class="btn" href="https://drive.google.com/drive/folders/1TBzHVr54EFSloFtQwFtPy87_V6oHoMhv" target="_blank" rel="noopener">Abrir mis bonus</a>
+  </section>
+
+  <p class="note" style="text-align:center">Si en 10 minutos no te llega el correo, escríbeme por Instagram: <b>@dra.vanessa.emigra</b></p>
+</main>
+<footer>© <span id="y">2026</span> EMMI LATAM LLC · Los resultados dependen de cada persona y no se garantiza la obtención de un contrato</footer>
+<script>
+const ML_DESP='https://assets.mailerlite.com/jsonp/2722398/forms/206742251194287257/subscribe';
+const $=id=>document.getElementById(id);
+const q=new URLSearchParams(location.search);
+const sid=q.get('session_id')||'';
+const paid=sid&&sid.indexOf('{')<0;
+let reg={};try{reg=JSON.parse(localStorage.getItem('emmi_reg')||'{}')}catch(e){}
+if(reg.name)$('nm').textContent=', '+reg.name.split(' ')[0];
+$('y').textContent=new Date().getFullYear();
+/* Píxel: una sola compra por sesión de Stripe */
+if(paid){let k='emmi_px_'+sid;let seen=false;try{seen=!!localStorage.getItem(k);localStorage.setItem(k,'1')}catch(e){}
+ if(!seen){try{pxTrack('Purchase',{value:997,currency:'EUR',content_name:'EMMI Despegue enero'},sid)}catch(e){}}}
+/* Marca a la persona como compradora de Despegue en MailerLite (para que no le lleguen más correos de venta) */
+function mark(d){const fd=new FormData();fd.append('fields[email]',d.email);if(d.name)fd.append('fields[name]',d.name);fd.append('ml-submit','1');fd.append('anticsrf','true');
+ return fetch(ML_DESP,{method:'POST',body:fd}).then(()=>{try{localStorage.setItem('emmi_despegue',d.email)}catch(e){}}).catch(()=>{})}
+let done=null;try{done=localStorage.getItem('emmi_despegue')}catch(e){}
+if(paid){if(reg.email){if(done!==reg.email)mark(reg)}else{$('datos').hidden=false}}
+$('cf').addEventListener('submit',e=>{e.preventDefault();const d={name:$('cfn').value.trim(),email:$('cfe').value.trim()};
+ if(!d.name)return $('cfn').focus();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email))return $('cfe').focus();
+ $('nm').textContent=', '+d.name.split(' ')[0];mark(d).then(()=>{$('cf').hidden=true;$('cfok').hidden=false})});
+</script>
+</body>
+</html>
