@@ -30,6 +30,7 @@ section>.w{max-width:854px}h2.sm{font-size:24px;letter-spacing:0;margin:30px 0 2
 @media (max-width:700px){.w{padding-left:28px!important;padding-right:28px!important}.vsl{width:calc(100% - 48px)!important;max-width:380px}.hero .sub{font-size:18px}.watch{font-size:13px;letter-spacing:.5px}}
 .ccw{display:flex;gap:8px;width:100%}.ccs{flex:0 0 auto;max-width:46%;font:inherit;font-size:15px;padding:10px 6px;border:1px solid #cfd3da;border-radius:6px;background:#fff;color:#111}.ccw input{flex:1;min-width:0}
 </style>
+<script src="px.js"></script>
 </head>
 <body>
 
@@ -507,6 +508,7 @@ $('regf').addEventListener('submit',async e=>{e.preventDefault();
  const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),5000);
  try{await fetch(ML_REG,{method:'POST',body:fd,signal:ctl.signal})}catch(e){}clearTimeout(to);
  btn.disabled=false;btn.textContent='Continuar →';$('pname').textContent=name.split(' ')[0];step(2);
+ try{pxTrack('Lead',{content_name:'Clase PNP'})}catch(e){}
 });
 const EBL={"": "https://buy.stripe.com/4gMeVd3r70ya3wb4cjbMQ0r", "1": "https://buy.stripe.com/bJe3cv3r794GaYD9wDbMQ0A", "2": "https://buy.stripe.com/3cI00j5zf6Wy0jZ7ovbMQ0B", "3": "https://buy.stripe.com/8x23cv5zf0ya2s77ovbMQ0C", "4": "https://buy.stripe.com/3cIcN51iZdkW6IncIPbMQ0D", "5": "https://buy.stripe.com/28E28r3r7ep00jZ6krbMQ0E", "12": "https://buy.stripe.com/cNidR92n34Oq3wbbELbMQ0F", "13": "https://buy.stripe.com/28E7sL2n3a8K7Mr7ovbMQ0G", "14": "https://buy.stripe.com/5kQaEX0eVbcOc2HdMTbMQ0H", "15": "https://buy.stripe.com/3cIfZh5zfft46In24bbMQ0I", "23": "https://buy.stripe.com/3cI5kDbXD3KmaYD4cjbMQ0J", "24": "https://buy.stripe.com/fZuaEX0eVcgS4AfaAHbMQ0K", "25": "https://buy.stripe.com/4gM4gz0eV6Wy7MraAHbMQ0L", "34": "https://buy.stripe.com/00w6oHe5LcgS2s75gnbMQ0M", "35": "https://buy.stripe.com/cNi14ngdT80C8Qv5gnbMQ0N", "45": "https://buy.stripe.com/00w7sLbXDft41o3107bMQ0O", "123": "https://buy.stripe.com/7sY8wP5zf80C8Qv8szbMQ0P", "124": "https://buy.stripe.com/4gM5kDf9P2Gid6L7ovbMQ0Q", "125": "https://buy.stripe.com/eVq5kDbXD2Gid6L6krbMQ0R", "134": "https://buy.stripe.com/dRm4gz3r71Ce3wb5gnbMQ0S", "135": "https://buy.stripe.com/5kQ9AT2n3dkW6In4cjbMQ0T", "145": "https://buy.stripe.com/bJe28rgdTcgSc2HbELbMQ0U", "234": "https://buy.stripe.com/dRm7sL5zfep04AfbELbMQ0V", "235": "https://buy.stripe.com/cNi28r0eVgx84Af9wDbMQ0W", "245": "https://buy.stripe.com/aFa9AT4vbgx87Mr5gnbMQ0X", "345": "https://buy.stripe.com/14A00j1iZft4d6L107bMQ0Y", "1234": "https://buy.stripe.com/bJe9AT1iZ2GieaP4cjbMQ0Z", "1235": "https://buy.stripe.com/eVq4gz4vba8K4Af5gnbMQ10", "1245": "https://buy.stripe.com/14A6oHaTz6WyfeTbELbMQ11", "1345": "https://buy.stripe.com/9B66oHe5Lep09Uz4cjbMQ12", "2345": "https://buy.stripe.com/cNidR9d1H4Oq5Ej6krbMQ13", "12345": "https://buy.stripe.com/28E6oH5zfcgS0jZaAHbMQ14"};
 const ebBoxes=[...document.querySelectorAll('[data-eb]')];
@@ -515,6 +517,7 @@ function ebUpd(){let t=27.99,h='';ebBoxes.forEach(x=>{x.closest('.bump3').classL
 ebBoxes.forEach(x=>x.addEventListener('change',ebUpd));ebUpd();
 $('back').addEventListener('click',e=>{e.preventDefault();step(1)});
 $('pbtn').addEventListener('click',()=>{const k=ebSel();const url=EBL[k]||EBL[''];
+ try{const v=27.99+ebBoxes.filter(x=>x.checked).reduce((a,x)=>a+(+x.dataset.p),0);pxTrack('InitiateCheckout',{value:+v.toFixed(2),currency:'EUR',content_name:'Clase PNP'})}catch(e){}
  try{localStorage.setItem('emmi_eb_elegido',k)}catch(e){}
  location.href=url+'?prefilled_email='+encodeURIComponent(REG.email||$('re').value.trim());});
 function calc(){const s=+$('sal').value||0,m=+$('mes').value||0;$('r1').textContent=eur(s*m);$('r2').textContent=eur(s)}
