@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Por qué no te llaman de España? · EMMI</title>
+<meta name="robots" content="noindex">
+<script src="/wa.js"></script>
+<script src="/px.js?v=2"></script>
+<style>
+:root{--acc:rgb(244,89,31);--btn:rgb(255,98,64);--ink:#111;--soft:#5c5852;--bone:rgb(247,246,243);--line:rgb(230,226,218)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,"Times New Roman",serif;color:var(--ink);background:#fff;font-size:18px;line-height:1.6}
+.w{max-width:640px;margin:0 auto;padding:0 20px}
+.sans{font-family:-apple-system,"Segoe UI",Arial,sans-serif}
+header{padding:36px 0 10px;text-align:center}
+.kicker{font-family:-apple-system,"Segoe UI",Arial,sans-serif;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--btn);font-weight:700}
+h1{font-size:clamp(30px,7vw,42px);line-height:1.1;letter-spacing:-1px;margin:10px 0 10px}
+h1 em{font-style:normal;color:var(--acc)}
+h2{font-size:26px;line-height:1.2;letter-spacing:-.5px;margin-bottom:6px}
+.lead{color:var(--soft);font-size:17px}
+section{padding:26px 0 34px;border-bottom:1px solid var(--line)}
+.bar{height:6px;background:var(--bone);border-radius:99px;overflow:hidden;margin:6px 0 18px}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .25s}
+.step{font-size:13px;color:var(--soft)}
+.qt{font-size:22px;font-weight:700;line-height:1.3;margin:4px 0 16px}
+.opts{display:grid;gap:10px}
+.opts button{font:inherit;font-family:-apple-system,"Segoe UI",Arial,sans-serif;font-size:17px;text-align:left;background:var(--bone);border:1px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;color:var(--ink);line-height:1.4}
+.opts button:hover{border-color:var(--acc)}
+.opts button:focus-visible{outline:2px solid var(--btn);outline-offset:2px}
+.back{font-family:-apple-system,"Segoe UI",Arial,sans-serif;background:none;border:0;color:var(--soft);font-size:14px;margin-top:14px;cursor:pointer;text-decoration:underline}
+.res{background:var(--bone);border:1px solid var(--line);border-left:6px solid var(--acc);padding:20px 22px;margin-top:6px}
+.res .tag{font-family:-apple-system,"Segoe UI",Arial,sans-serif;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--acc);font-weight:700}
+.res h3{font-size:26px;line-height:1.2;margin:4px 0 10px}
+.joke{font-style:italic;color:var(--soft);margin-bottom:12px}
+.row{margin:12px 0}.row b{display:block;font-family:-apple-system,"Segoe UI",Arial,sans-serif;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--acc);margin-bottom:2px}
+.cta{display:block;width:100%;text-align:center;color:#fff;font-family:-apple-system,"Segoe UI",Arial,sans-serif;font-weight:800;font-size:19px;padding:16px 20px;border-radius:12px;text-decoration:none;background:rgb(255,98,64);box-shadow:rgb(201,63,34) 0 5px 0;margin-top:18px}
+.calc{border:2px solid var(--ink);border-radius:16px;padding:20px;font-family:-apple-system,"Segoe UI",Arial,sans-serif;margin-top:16px}
+.calc label{display:block;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
+.calc input{width:100%;font-size:20px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px}
+.hint{font-size:13px;color:var(--soft);margin-bottom:14px}
+.out{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.out div{background:var(--bone);border-radius:12px;padding:14px;text-align:center}
+.out b{display:block;font-size:clamp(20px,6vw,28px);color:var(--acc);line-height:1.2}
+.out small{color:var(--soft);font-size:13px}
+.out .wide{grid-column:1/-1}
+@media (max-width:460px){.out{grid-template-columns:1fr}}
+.punch{margin-top:16px}
+footer{padding:22px 0 40px;text-align:center;color:var(--soft);font-size:13px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="w">
+  <div class="kicker">Regalo · Dra. Vanessa Prieto · EMMI</div>
+  <h1>¿Por qué no te llaman <em>de España</em>?</h1>
+  <p class="lead">6 preguntas. 2 minutos. Cero juicio. Bueno, poquito.</p>
+</header>
+
+<main class="w">
+<section id="diag" aria-live="polite">
+  <div id="quiz">
+    <p class="step sans" id="step">Pregunta 1 de 6</p>
+    <div class="bar"><i id="prog"></i></div>
+    <p class="qt" id="qt"></p>
+    <div class="opts" id="opts"></div>
+    <button class="back" id="back" hidden>Volver a la anterior</button>
+  </div>
+
+  <div id="result" hidden>
+    <div class="res">
+      <div class="tag">Tu falla principal</div>
+      <h3 id="rTitle"></h3>
+      <p class="joke" id="rJoke"></p>
+      <div class="row"><b>Qué te está pasando</b><span id="rWhat"></span></div>
+      <div class="row"><b>Una cosa para esta semana</b><span id="rDo"></span></div>
+    </div>
+    <p style="margin-top:16px">Esto te dice qué está fallando. Cómo arreglarlo es otra conversación, y te la doy por privado.</p>
+    <a class="cta" id="wa" href="#" target="_blank" rel="noopener">Mándame mi plan por WhatsApp</a>
+    <button class="back" id="again">Hacerlo otra vez</button>
+  </div>
+</section>
+
+<section id="calc">
+  <h2>Ahora la parte que duele un tris</h2>
+  <p class="lead">Lo que te está costando seguir igual. Pon tus números. Nadie los ve, se quedan en tu móvil.</p>
+  <div class="calc">
+    <label for="sueldo">Lo que esperas ganar en España (€ netos al mes)</label>
+    <input id="sueldo" type="number" inputmode="numeric" min="0" step="100" value="2300">
+    <p class="hint">Si no sabes qué poner: un especialista en la pública, sin guardias, arranca más o menos entre 2.300 y 2.900 € netos al mes, según la comunidad.</p>
+    <label for="meses">Meses que llevas buscando</label>
+    <input id="meses" type="number" inputmode="numeric" min="0" step="1" value="6">
+    <div class="out">
+      <div><b id="o1">—</b><small>lo que ya no ganaste</small></div>
+      <div><b id="o2">—</b><small>lo que cuesta cada mes más</small></div>
+      <div class="wide"><b id="o3">—</b><small>en cafés con leche, a 1,60 € cada uno</small></div>
+    </div>
+  </div>
+  <p class="punch" id="punch"></p>
+</section>
+</main>
+
+<footer class="w">© EMMI LATAM LLC · Esto es una orientación, no una promesa de sueldo ni de contrato.</footer>
+
+<script>
+const WA=window.EMMI_WA||'';
+const FALLAS=[
+ {t:'La trampa del portal',
+  j:'El portal te manda un correo automático. Es lo más cerca que vas a estar de que alguien te lea.',
+  q:'Se te va casi todo el tiempo en el canal por el que menos médicos entran. Mandas y mandas, todo parece en marcha, y nadie llama.',
+  d:'Deja de contar cuántos CV mandaste. Cuenta cuántas personas te contestaron. Si el número es cero, ya sabes dónde está el problema.'},
+ {t:'El CV pensado para otro país',
+  j:'Tu CV habla español, pero de otro país. Como pedir un tinto en Madrid y que te traigan vino.',
+  q:'Tu CV está bien hecho para tu país. Aquí se lee en otro orden y se decide en segundos si se sigue leyendo.',
+  d:'Antes de mandar uno más, pídele a alguien que trabaje en España que lo mire 30 segundos y te diga qué entendió.'},
+ {t:'La puerta equivocada',
+  j:'Le estás escribiendo a rrhh@. Ese correo también recibe la factura de la luz.',
+  q:'Le escribes a correos genéricos y formularios. Llega al sitio donde nadie decide, por eso nadie contesta.',
+  d:'Elige un solo centro donde quieras trabajar y averigua cómo se llama la persona a la que le falta un médico.'},
+ {t:'Esperar a estar en España para empezar',
+  j:'Esperar a llegar para empezar es como estudiar para el examen en la puerta del salón.',
+  q:'Crees que hay que estar aquí para moverse. Entonces llegas con la cuenta regresiva encima y aceptas lo primero.',
+  d:'Haz esta semana una cosa de tu búsqueda desde donde estás. Una sola. Desde tu país también cuenta.'},
+ {t:'Leer el silencio como un no',
+  j:'En España un silencio casi nunca es un no. A veces es un jefe de servicio con 47 correos sin leer.',
+  q:'Te rindes después del primer silencio. Aquí casi siempre significa "no lo vi" o "ahora no".',
+  d:'Busca a la última persona que no te contestó y escríbele otra vez. Corto, con calma, sin rogar.'}
+];
+const OK={t:'Vas mejor que la mayoría',
+  j:'O me estás echando mentiras, o vas bien de verdad. Quiero creer lo segundo.',
+  q:'No sale ninguna falla fuerte. Lo que te queda suele estar en la entrevista o en la negociación.',
+  d:'Revisa en qué paso se te caen los procesos: antes de la entrevista, en la entrevista o después.'};
+const Q=[
+ {q:'¿Dónde se te va la mayor parte del tiempo de búsqueda?',o:[
+  ['En portales: InfoJobs, Indeed, bolsas de empleo',{0:2}],
+  ['Mandando correos a recursos humanos o llenando formularios de "trabaja con nosotros"',{2:2}],
+  ['Todavía no empiezo en serio, estoy esperando',{3:2}],
+  ['Hablando con médicos y jefes de servicio',{}]]},
+ {q:'Tu CV es…',o:[
+  ['El mismo que usaba en mi país, con otro diseño',{1:2}],
+  ['Lo adapté yo, más o menos, viendo ejemplos',{1:1}],
+  ['Uno hecho para cómo se lee en España',{}]]},
+ {q:'Cuando mandas tu CV, ¿a quién le llega?',o:[
+  ['A un portal',{0:1}],
+  ['A un correo tipo info@ o rrhh@',{2:2}],
+  ['A una persona con nombre y apellido',{}],
+  ['Honestamente, ni idea',{0:1,2:1}]]},
+ {q:'¿Cuándo empiezas a buscar en serio?',o:[
+  ['Cuando llegue a España',{3:2}],
+  ['Cuando tenga todos los papeles listos',{3:1}],
+  ['Ya empecé, esté donde esté',{}]]},
+ {q:'Le escribes a alguien y no te contesta. ¿Qué haces?',o:[
+  ['Nada. Entendí el mensaje',{4:2}],
+  ['Le vuelvo a escribir… algún día',{4:1}],
+  ['Le vuelvo a escribir con calma a los pocos días',{}]]},
+ {q:'¿Cuántas entrevistas has tenido en los últimos 3 meses?',o:[
+  ['Cero',{0:1,2:1}],
+  ['Una o dos',{1:1}],
+  ['Tres o más',{}]]}
+];
+let i=0,ans=[];
+const $=id=>document.getElementById(id);
+function render(){
+ $('step').textContent='Pregunta '+(i+1)+' de '+Q.length;
+ $('prog').style.width=(i/Q.length*100)+'%';
+ $('qt').textContent=Q[i].q;
+ const box=$('opts');box.innerHTML='';
+ Q[i].o.forEach((o,k)=>{const b=document.createElement('button');b.type='button';b.textContent=o[0];b.onclick=()=>{ans[i]=k;i++;i<Q.length?render():finish()};box.appendChild(b)});
+ $('back').hidden=i===0;
+}
+function finish(){
+ const s=[0,0,0,0,0];
+ ans.forEach((k,qi)=>{const w=Q[qi].o[k][1];for(const f in w)s[f]+=w[f]});
+ let best=-1,max=0;s.forEach((v,f)=>{if(v>max){max=v;best=f}});
+ const r=best<0?OK:FALLAS[best];
+ $('rTitle').textContent=best<0?r.t:('Falla '+(best+1)+' · '+r.t);
+ $('rJoke').textContent=r.j;$('rWhat').textContent=r.q;$('rDo').textContent=r.d;
+ const code=best<0?'FALLA 0':'FALLA '+(best+1);
+ $('wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(code);
+ $('quiz').hidden=true;$('result').hidden=false;
+ try{localStorage.setItem('emmi_regalo',code)}catch(e){}
+ $('result').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('back').onclick=()=>{if(i>0){i--;render()}};
+$('again').onclick=()=>{i=0;ans=[];$('result').hidden=true;$('quiz').hidden=false;render()};
+render();
+const num=v=>String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const eur=v=>num(v)+' €';
+function calc(){
+ const s=Math.max(0,+$('sueldo').value||0),m=Math.max(0,+$('meses').value||0),t=s*m;
+ $('o1').textContent=eur(t);$('o2').textContent=eur(s);
+ $('o3').textContent=num(t/1.6);
+ $('punch').innerHTML=m===0?'Cero meses. Llegaste a tiempo. Así da gusto.':m<=3?'Un tropiezo lo tiene cualquiera. <b>Que no se vuelva costumbre.</b>':m<=9?'Esto ya no es mala suerte. <b>Es un patrón.</b> Y los patrones se cambian.':'Un año sin respuesta no es mala suerte. <b>Es una decisión que alguien está tomando por ti.</b>';
+}
+['sueldo','meses'].forEach(id=>$(id).addEventListener('input',calc));calc();
+</script>
+</body>
+</html>
