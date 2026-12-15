@@ -83,11 +83,11 @@ footer{padding:22px 0 40px;text-align:center;color:var(--soft);font-size:13px}
 
 <section id="calc">
   <h2>Ahora la parte que duele un tris</h2>
-  <p class="lead">Lo que te está costando seguir igual. Pon tus números. Nadie los ve, se quedan en tu móvil.</p>
+  <p class="lead">Lo que te está costando seguir igual. Pon tus números. Nadie los ve, se quedan en tu celular.</p>
   <div class="calc">
     <label for="sueldo">Lo que esperas ganar en España (€ netos al mes)</label>
     <input id="sueldo" type="number" inputmode="numeric" min="0" step="100" value="2300">
-    <p class="hint">Si no sabes qué poner: un especialista en la pública, sin guardias, arranca más o menos entre 2.300 y 2.900 € netos al mes, según la comunidad.</p>
+    <p class="hint">Si no sabes qué poner, deja 2.300: es más o menos con lo que arranca un especialista en la pública, sin guardias.</p>
     <label for="meses">Meses que llevas buscando</label>
     <input id="meses" type="number" inputmode="numeric" min="0" step="1" value="6">
     <div class="out">
@@ -108,15 +108,15 @@ const FALLAS=[
  {t:'La trampa del portal',
   j:'El portal te manda un correo automático. Es lo más cerca que vas a estar de que alguien te lea.',
   q:'Se te va casi todo el tiempo en el canal por el que menos médicos entran. Mandas y mandas, todo parece en marcha, y nadie llama.',
-  d:'Deja de contar cuántos CV mandaste. Cuenta cuántas personas te contestaron. Si el número es cero, ya sabes dónde está el problema.'},
+  d:'Cuenta cuántas respuestas de verdad te llegaron este mes. No correos automáticos: respuestas. Ese número es tu punto de partida.'},
  {t:'El CV pensado para otro país',
   j:'Tu CV habla español, pero de otro país. Como pedir un tinto en Madrid y que te traigan vino.',
   q:'Tu CV está bien hecho para tu país. Aquí se lee en otro orden y se decide en segundos si se sigue leyendo.',
-  d:'Antes de mandar uno más, pídele a alguien que trabaje en España que lo mire 30 segundos y te diga qué entendió.'},
+  d:'Léelo en voz alta como si fueras un jefe con prisa. Si a los 10 segundos no sabes qué ofreces, él tampoco.'},
  {t:'La puerta equivocada',
   j:'Le estás escribiendo a rrhh@. Ese correo también recibe la factura de la luz.',
   q:'Le escribes a correos genéricos y formularios. Llega al sitio donde nadie decide, por eso nadie contesta.',
-  d:'Elige un solo centro donde quieras trabajar y averigua cómo se llama la persona a la que le falta un médico.'},
+  d:'Esta semana no llenes ni un formulario de "trabaja con nosotros". Ni uno. Sobrevives, te lo prometo.'},
  {t:'Esperar a estar en España para empezar',
   j:'Esperar a llegar para empezar es como estudiar para el examen en la puerta del salón.',
   q:'Crees que hay que estar aquí para moverse. Entonces llegas con la cuenta regresiva encima y aceptas lo primero.',
@@ -124,7 +124,7 @@ const FALLAS=[
  {t:'Leer el silencio como un no',
   j:'En España un silencio casi nunca es un no. A veces es un jefe de servicio con 47 correos sin leer.',
   q:'Te rindes después del primer silencio. Aquí casi siempre significa "no lo vi" o "ahora no".',
-  d:'Busca a la última persona que no te contestó y escríbele otra vez. Corto, con calma, sin rogar.'}
+  d:'Haz la lista de los sitios que no te contestaron. No les escribas todavía. Qué hacer con esa lista te lo cuento por privado.'}
 ];
 const OK={t:'Vas mejor que la mayoría',
   j:'O me estás echando mentiras, o vas bien de verdad. Quiero creer lo segundo.',
@@ -143,7 +143,7 @@ const Q=[
  {q:'Cuando mandas tu CV, ¿a quién le llega?',o:[
   ['A un portal',{0:1}],
   ['A un correo tipo info@ o rrhh@',{2:2}],
-  ['A una persona con nombre y apellido',{}],
+  ['A todo lo que se mueva',{0:1,2:1}],
   ['Honestamente, ni idea',{0:1,2:1}]]},
  {q:'¿Cuándo empiezas a buscar en serio?',o:[
   ['Cuando llegue a España',{3:2}],
