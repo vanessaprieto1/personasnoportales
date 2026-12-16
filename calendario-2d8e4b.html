@@ -45,7 +45,7 @@ h1{font-size:clamp(30px,6vw,44px);line-height:1.12;margin:0 0 14px;color:var(--n
 <script>
 const ZOOM_URL='https://us06web.zoom.us/j/84910728679?pwd=6HcN9fczHaSK3pTjVa34llxVtMKbMa.1';
 const ACCESO='https://personasnoportales.com/acceso-16968a.html';
-const FIRST=Date.UTC(2026,11,16,23,0), LAST=Date.UTC(2027,0,6,23,0), DAY=864e5, DUR=150*60e3;
+const FIRST=Date.UTC(2026,11,16,23,0), LAST=Date.UTC(2027,0,7,23,0), DAY=864e5, DUR=150*60e3;
 const now=Date.now();
 let start=now<=FIRST?FIRST:FIRST+Math.ceil((now-FIRST)/DAY)*DAY;
 if(now>FIRST&&now-(start-DAY)<60*60e3)start=start-DAY; // si la clase de hoy empezó hace menos de 1 h, esa
