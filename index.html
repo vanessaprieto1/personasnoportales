@@ -30,7 +30,7 @@ section>.w{max-width:854px}h2.sm{font-size:24px;letter-spacing:0;margin:30px 0 2
 @media (max-width:700px){.w{padding-left:28px!important;padding-right:28px!important}.vsl{width:calc(100% - 48px)!important;max-width:380px}.hero .sub{font-size:18px}.watch{font-size:13px;letter-spacing:.5px}}
 .ccw{display:flex;gap:8px;width:100%}.ccs{flex:0 0 auto;max-width:46%;font:inherit;font-size:15px;padding:10px 6px;border:1px solid #cfd3da;border-radius:6px;background:#fff;color:#111}.ccw input{flex:1;min-width:0}
 </style>
-<script src="px.js?v=2"></script>
+<script src="px.js?v=3"></script>
 </head>
 <body>
 
@@ -492,7 +492,15 @@ const ov=$('reg');let lastBtn=null;
 function step(n){$('p1').hidden=n!==1;$('p2').hidden=n!==2;$('st1').classList.toggle('on',n===1);$('st2').classList.toggle('on',n===2)}
 function openReg(b){lastBtn=b;step(1);ov.classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>$('rn').focus(),50)}
 function closeReg(){ov.classList.remove('on');document.body.style.overflow='';if(lastBtn)lastBtn.focus()}
-document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openReg(b)));
+document.querySelectorAll('[data-open]').forEach((b,i)=>b.addEventListener('click',()=>{openReg(b);try{pxCustom('PNP_AbreFormulario',{boton:i+1})}catch(e){}}));
+// Medición de la página: video (clic dentro del reproductor), bajar hasta la mitad y hasta el final, y 30 segundos en la página.
+(function(){try{
+ const fr=()=>document.querySelector('[data-vsl] iframe');
+ window.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement&&document.activeElement===fr())pxCustom('PNP_VideoClic')},0));
+ const sc=()=>{const h=document.documentElement,max=h.scrollHeight-innerHeight;if(max<=0)return;const p=scrollY/max;if(p>=.5)pxCustom('PNP_Bajo50');if(p>=.9)pxCustom('PNP_Bajo90')};
+ addEventListener('scroll',sc,{passive:true});
+ let vis=0;setInterval(()=>{if(!document.hidden&&++vis>=30)pxCustom('PNP_30seg')},1000);
+}catch(e){}})();
 ov.addEventListener('click',e=>{if(e.target===ov||e.target.hasAttribute('data-close'))closeReg()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('on'))closeReg()});
 try{const s=JSON.parse(localStorage.getItem('emmi_reg')||'{}');if(s.email){$('rn').value=s.name||'';$('re').value=s.email;ccFill('rw',s.phone||'')}}catch(e){}
