@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Lo que escribes y lo que leen en España · EMMI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBFAF7;--paper:#FFFFFF;--bone:#F3F0EA;--ink:#14151F;--navy:#0B1230;--soft:#5A5866;--acc:#F4591F;--acc2:#B8451A;--line:#E6E1D8;--serif:Georgia,"Times New Roman",serif;--mont:Montserrat,-apple-system,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:19px;line-height:1.75;-webkit-font-smoothing:antialiased}
+.cover{background:var(--navy);color:#F5EFE6;min-height:88vh;display:flex;flex-direction:column;justify-content:space-between;padding:42px 28px 46px}
+.cover .brand{font-family:var(--mont);font-size:12px;letter-spacing:4px;text-transform:uppercase;color:#C9B9A6}
+.cover .mid{max-width:720px;margin:0 auto;width:100%}
+.cover .kicker{font-family:var(--mont);font-size:13px;letter-spacing:3px;text-transform:uppercase;color:#FF9A7A;margin-bottom:22px}
+.cover h1{font-size:clamp(40px,8vw,68px);line-height:1.05;letter-spacing:-1.5px;margin:0 0 26px;font-weight:700;color:#FBF6EE}
+.cover .rule{width:64px;height:2px;background:#FF9A7A;margin:0 0 22px}
+.cover .tag{font-size:20px;color:#D9D2C6;max-width:560px;font-style:italic}
+.cover .by{font-family:var(--mont);font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#C9B9A6;max-width:720px;margin:0 auto;width:100%}
+main{max-width:720px;margin:0 auto;padding:30px 24px 10px}
+.toc{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px 26px;margin:28px 0 10px}
+.toc b{font-family:var(--mont);font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--soft);display:block;margin-bottom:8px}
+.toc ol{margin:0;padding-left:22px}.toc li{margin:4px 0}.toc a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(28px,5vw,36px);line-height:1.2;letter-spacing:-.5px;color:var(--navy);margin:64px 0 18px;font-weight:700}
+h2 .n{display:block;font-family:var(--mont);font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--acc);margin-bottom:10px;font-weight:600}
+h3{font-size:22px;color:var(--navy);margin:34px 0 8px}
+p{margin:0 0 18px}
+ul{padding-left:22px;margin:0 0 20px}li{margin:6px 0}
+.note{background:var(--bone);border-left:4px solid var(--acc);border-radius:0 12px 12px 0;padding:18px 22px;margin:26px 0;font-style:italic}
+.note::before{content:"Nota de Vanessa";display:block;font-family:var(--mont);font-style:normal;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--acc2);margin-bottom:6px}
+.quote{font-size:24px;line-height:1.45;color:var(--navy);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;margin:30px 0;text-align:center}
+.msg{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:14px 0 22px;font-family:var(--mont);font-size:16px;line-height:1.65;white-space:pre-line}
+.msg::before{content:attr(data-t);display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+.check{list-style:none;padding:0}.check li{position:relative;padding-left:36px;margin:10px 0}
+.check li::before{content:"";position:absolute;left:0;top:5px;width:20px;height:20px;border:1.5px solid var(--navy);border-radius:5px;background:#fff}
+table{width:100%;border-collapse:collapse;margin:10px 0 24px;font-size:16px;font-family:var(--mont)}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--soft);font-weight:600}
+.end{background:var(--navy);color:#EDE6DA;border-radius:16px;padding:34px 28px;margin:60px 0 30px;text-align:center}
+.end h3{color:#FBF6EE;margin-top:0;font-size:26px}.end p{color:#D3CCC0}
+.end a{display:inline-block;margin-top:8px;font-family:var(--mont);font-weight:700;font-size:16px;color:#fff;background:#FF6240;border-radius:10px;padding:14px 24px;text-decoration:none}
+.sig{font-family:"Brush Script MT",cursive;font-size:38px;color:var(--navy);margin:6px 0 0}
+footer{font-family:var(--mont);font-size:12px;color:var(--soft);text-align:center;padding:30px 20px 50px;line-height:1.6}
+@media print{.cover{min-height:auto}}
+
+.fr{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px 24px 8px;margin:26px 0;break-inside:avoid}
+.fr .num{font-family:var(--mont);font-weight:700;font-size:14px;color:var(--acc2);margin-bottom:12px}
+.fr .row{margin:0 0 16px}.fr .row b{display:block;font-family:var(--mont);font-size:14px;color:var(--soft);font-weight:600;margin-bottom:3px}
+.fr .row p{margin:0;font-size:20px;line-height:1.45}.fr .a p{color:var(--ink)}
+.fr .b{background:var(--navy);border-radius:12px;padding:16px 18px}.fr .b b{color:#C9B9A6}.fr .b p{color:#FBF6EE;font-style:italic;font-size:22px}
+.fr .c p{color:var(--navy);font-weight:700}
+.cover{min-height:78vh}
+</style></head><body>
+<header class="cover"><div class="brand">EMMI · Regalo</div>
+<div class="mid"><h1>Lo que escribes y lo que leen en España</h1><div class="rule"></div><p class="tag">10 frases que mandas con toda la educación del mundo y que te cierran la puerta. Con la traducción.</p></div>
+<div class="by">Dra. Vanessa Prieto</div></header>
+<main>
+<p>Este regalo es solo para quienes pagaron su lugar en la clase. No lo vendo en ninguna parte.</p>
+<p>Léelo con tu último mensaje abierto al lado. Cuenta cuántas de estas frases usaste. Aquí nadie juzga a nadie. Bueno, poquito.</p>
+<section class="fr"><div class="num">01</div>
+<div class="row a"><b>Lo que escribes</b><p>Por favor, ayúdeme con una oportunidad</p></div>
+<div class="row b"><b>Lo que lee quien contrata</b><p>Vengo a pedirte un favor. Y tú ya tienes la mañana llena de gente pidiendo favores.</p></div>
+<div class="row c"><b>Mejor así</b><p>Tengo experiencia justo en lo que ustedes necesitan cubrir.</p></div></section><section class="fr"><div class="num">02</div>
+<div class="row a"><b>Lo que escribes</b><p>Estoy en busca de nuevas oportunidades laborales</p></div>
+<div class="row b"><b>Lo que lee quien contrata</b><p>Le mandé esto mismo a ochenta sitios. Hoy te tocó a ti.</p></div>
+<div class="row c"><b>Mejor así</b><p>Te escribo a ti, por esto concreto que vi de tu centro.</p></div></section><section class="fr"><div class="num">03</div>
+<div class="row a"><b>Lo que escribes</b><p>Me adapto a lo que sea</p></div>
+<div class="row b"><b>Lo que lee quien contrata</b><p>No sé qué quiero. Decide tú, porfa.</p></div>
+<div class="row c"><b>Mejor así</b><p>Quiero trabajar en urgencias y en la zona de ustedes. Te digo por qué.</p></div></section><section class="fr"><div class="num">04</div>
+<div class="row a"><b>Lo que escribes</b><p>Disculpe que lo moleste</p></div>
+<div class="row b"><b>Lo que lee quien contrata</b><p>Este mensaje es una molestia. Lo digo yo primero para ahorrarte el trabajo.</p></div>
+<div class="row c"><b>Mejor así</b><p>Hola, [nombre]. Voy al grano, son 15 segundos.</p></div></section><section class="fr"><div class="num">05</div>
+<div class="row a"><b>Lo que escribes</b><p>Adjunto mi hoja de vida para su consideración</p></div>
+<div class="row b"><b>Lo que lee quien contrata</b><p>Aquí tienes tarea. Son cuatro páginas. Suerte.</p></div>
+<div class="row c"><b>Mejor así</b><p>Vi 35 pacientes por turno en urgencias. Si te sirve, te mando mi CV.</p></div></section><section class="fr"><div class="num">06</div>
+<div class="row a"><b>Lo que escribes</b><p>Soy una persona responsable, proactiva y con ganas de aprender</p></div>
+<div class="row b"><b>Lo que lee quien contrata</b><p>No tengo ningún dato que contarte, así que te mando adjetivos.</p></div>
+<div class="row c"><b>Mejor así</b><p>Coordiné un equipo de seis personas en turnos de noche.</p></div></section><section class="fr"><div class="num">07</div>
+<div class="row a"><b>Lo que escribes</b><p>Me llamo Carolina</p></div>
+<div class="row b"><b>Lo que lee quien contrata</b><p>Acabo de llegar. En España casi nadie se presenta así.</p></div>
+<div class="row c"><b>Mejor así</b><p>Hola, soy Carolina.</p></div></section><section class="fr"><div class="num">08</div>
+<div class="row a"><b>Lo que escribes</b><p>No tengo experiencia en España, pero…</p></div>
+<div class="row b"><b>Lo que lee quien contrata</b><p>Te cuento primero lo que me falta, por si no lo habías pensado.</p></div>
+<div class="row c"><b>Mejor así</b><p>Llevo cinco años en urgencias. Allá veía esto y lo resolvía así.</p></div></section><section class="fr"><div class="num">09</div>
+<div class="row a"><b>Lo que escribes</b><p>¿Ustedes hacen los papeles?</p></div>
+<div class="row b"><b>Lo que lee quien contrata</b><p>Antes de saber quién soy, ya te traje un problema con abogado incluido.</p></div>
+<div class="row c"><b>Mejor así</b><p>Primero cuentas quién eres y qué resuelves. Los papeles van al final.</p></div></section><section class="fr"><div class="num">10</div>
+<div class="row a"><b>Lo que escribes</b><p>Quedo atento a su amable respuesta</p></div>
+<div class="row b"><b>Lo que lee quien contrata</b><p>Me voy a sentar aquí a esperar. Tú tranquilo.</p></div>
+<div class="row c"><b>Mejor así</b><p>¿Te viene bien hablar 15 minutos el jueves a las 16:00, hora de España?</p></div></section>
+<h2>¿Cuántas te salieron?</h2>
+<table><tr><th>Frases</th><th>Diagnóstico</th></tr>
+<tr><td>0 a 2</td><td>Paciente estable. Tu problema no es cómo escribes, es a quién.</td></tr>
+<tr><td>3 a 6</td><td>Cuadro moderado. Escribes con educación y con miedo, y el miedo se nota.</td></tr>
+<tr><td>7 a 10</td><td>Código rojo. No mandes ni un mensaje más hasta cambiar esto.</td></tr></table>
+<p>Todas tienen la misma enfermedad de base: hablan de lo que tú necesitas. Y a quien contrata le falta un médico. O sea, lo que quiere leer es qué le vas a resolver.</p>
+<div class="quote">La necesidad repele. La solución se contesta.</div>
+<div class="note">Cambiar la frase es la parte fácil. Lo que de verdad cambia las cosas es saber a quién se la mandas.</div>
+<div class="end"><h3>Ahora te toca a ti</h3><p>Respóndeme por donde te llegó este regalo con tu número, del 0 al 10. Solo el número. Yo te contesto.</p></div>
+<div class="sig">Vanessa</div>
+</main>
+<footer>© EMMI LATAM LLC · Material personal, por favor no lo compartas.<br>Es orientación, no una promesa de contrato.</footer>
+</body></html>
