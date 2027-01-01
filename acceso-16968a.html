@@ -74,6 +74,11 @@ footer{font-family:var(--mont);font-size:12px;color:var(--soft);text-align:cente
 <main class="w">
   <div id="sala">
     <div class="center" id="livebadge" hidden><span class="live">● EN VIVO AHORA</span></div>
+    <div class="zoombox" id="verahora" hidden>
+      <p><b>¿No quieres esperar?</b> Puedes ver la clase ahora mismo.</p>
+      <a class="btn big" id="verbtn" href="#" target="_blank" rel="noopener">Ver la clase ahora →</a>
+      <p class="tiny">Dura unas 2 horas. Si te pide un código de acceso, escribe: <b>PS09D#3%</b></p>
+    </div>
     <div class="zoombox" id="zoombox">
       <p id="zoomtxt">El botón para entrar a la clase se activa 15 minutos antes de empezar.</p>
       <a class="btn big" id="zoombtn" href="#" target="_blank" rel="noopener" hidden>Entrar a la clase en Zoom →</a>
@@ -213,6 +218,8 @@ function tick(){const now=Date.now(),s0=slot(now);
  // Repetición: solo cuando ya terminó una clase después de que esta persona entró por primera vez a su acceso.
  if(REPLAY_URL&&$('replaybox').hidden&&!s0.live&&s0.start!==null){const ended=Math.min(s0.start,LAST)+LIVE;
   if(now>=ended&&ended>FIRST_SEEN){$('replaybox').hidden=false;$('replaybtn').href=REPLAY_URL}}
+ // Ver la clase ahora: siempre visible, menos cuando la clase está por empezar o en curso.
+ {const ya=!!REPLAY_URL&&!s0.live&&!soon;$('verahora').hidden=!ya;if(ya){$('verbtn').href=REPLAY_URL;$('replaybox').hidden=true}}
 }
 tick();setInterval(tick,1000);
 $('y').textContent=new Date().getFullYear();
